@@ -1,0 +1,67 @@
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-one-quarter">
+    @await Html.PartialAsync("_ContributingSectionLinks")
+  </div>
+  <div class="govuk-grid-column-three-quarters">
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Priorities</h1>
+    <p class="govuk-body">
+      Backlog areas where extra design, frontend, or documentation effort has high impact, and where discussion is most active. Track latest threads on <a class="govuk-link" href="https://github.com/DFE-Digital/dfe-frontend/issues">GitHub issues</a> and in <code class="govuk-body">spec/06-implementation-backlog.md</code>.
+    </p>
+
+    <h2 class="govuk-heading-l govuk-!-margin-top-8 govuk-!-margin-bottom-2" id="components-we-need-help-with">Components and areas we need help with</h2>
+    <p class="govuk-body">
+      If your idea is not listed but meets the <a class="govuk-link" href="/contributing/process#contribution-criteria">contribution criteria</a>, open or comment on an issue so the working group can prioritise it.
+    </p>
+
+    <div tabindex="0" style="overflow-x:auto;">
+      <table class="govuk-table">
+        <caption class="govuk-table__caption govuk-table__caption--m">Where extra support is especially welcome</caption>
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header">Area</th>
+            <th scope="col" class="govuk-table__header">Type</th>
+            <th scope="col" class="govuk-table__header">Why it matters</th>
+            <th scope="col" class="govuk-table__header">Track progress</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell govuk-!-font-weight-bold">Vertical navigation</td>
+            <td class="govuk-table__cell">Component</td>
+            <td class="govuk-table__cell">Side navigation for sections of a service — layout, active states, and mobile behaviour — is widely requested.</td>
+            <td class="govuk-table__cell"><a class="govuk-link" href="https://github.com/DFE-Digital/dfe-frontend/issues/5">Issue #5</a> · Epic 13 in spec</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell govuk-!-font-weight-bold">Header and shell</td>
+            <td class="govuk-table__cell">Pattern / layout</td>
+            <td class="govuk-table__cell">Search, profile or account links, and optional mega-menu while preserving landmarks and keyboard use.</td>
+            <td class="govuk-table__cell">Epic 8 in <code class="govuk-body">spec/06-implementation-backlog.md</code></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell govuk-!-font-weight-bold">ASP.NET Core package</td>
+            <td class="govuk-table__cell">Implementation</td>
+            <td class="govuk-table__cell">Tag helpers and examples beyond the baseline for parity with Nunjucks.</td>
+            <td class="govuk-table__cell">Epic 18 · <code class="govuk-body">DfEDigital.Frontend.AspNetCore</code> (RCL)</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell govuk-!-font-weight-bold">Prototype Kit plugin</td>
+            <td class="govuk-table__cell">Distribution</td>
+            <td class="govuk-table__cell">Keeping plugin, routes, and assets aligned as new components ship.</td>
+            <td class="govuk-table__cell">Epic 19 · <code class="govuk-body">@@dfedigital/dfe-prototype-kit-plugin</code></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell govuk-!-font-weight-bold">Patterns and examples</td>
+            <td class="govuk-table__cell">Documentation</td>
+            <td class="govuk-table__cell">Journey patterns showing how DfE components combine, with accessibility and content guidance.</td>
+            <td class="govuk-table__cell"><a class="govuk-link" href="/patterns">Patterns</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="govuk-heading-l govuk-!-margin-top-8 govuk-!-margin-bottom-2" id="in-progress">In progress</h2>
+    <p class="govuk-body">
+      Streams that maintainers or contributors are actively delivering are summarised on the <a class="govuk-link" href="/contributing">Contributing overview</a> under <strong>Working on</strong>. Use this page for backlog gaps; use the overview table for current delivery focus.
+    </p>
+  </div>
+</div>

@@ -1,0 +1,92 @@
+@use 'govuk-frontend/dist/govuk/helpers/colour' as *;
+@use '../../settings' as *;
+@use '../../helpers/spacing' as *;
+
+/// Stat card — label, headline value, optional measure/trend. Use inside `.dfe-f-card-grid` for the same
+/// gaps, max width per cell, and equal row heights as `dfe-f-card`.
+
+.dfe-f-stat-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 0;
+  border: 1px solid govuk-functional-colour(border);
+  padding: dfe-spacing(4);
+  background: govuk-colour('white');
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.dfe-f-stat-card__link {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 0;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.dfe-f-stat-card__label {
+  flex-shrink: 0;
+  margin: 0 0 dfe-spacing(1);
+}
+
+/// Main statistic — grows so optional trend sits at the bottom when cards share a row height.
+.dfe-f-stat-card__value {
+  flex: 1 1 auto;
+  margin: 0;
+  min-height: 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.dfe-f-stat-card__trend {
+  flex-shrink: 0;
+  margin-top: auto;
+  padding-top: dfe-spacing(2);
+}
+
+.dfe-f-stat-card--compact {
+  padding: dfe-spacing(3);
+}
+
+.dfe-f-stat-card--linked:hover {
+  outline: 3px solid govuk-colour('yellow');
+}
+
+/// Tinted surfaces: GOV.UK palette `tint-95` fill + 4px primary accent on the bottom edge.
+$_dfe-f-stat-tints: (
+  'blue': 'blue',
+  'green': 'green',
+  'teal': 'teal',
+  'purple': 'purple',
+  'magenta': 'magenta',
+  'red': 'red',
+  'orange': 'orange',
+  'yellow': 'yellow',
+  'brown': 'brown',
+  'black': 'black'
+);
+
+@each $slug, $govuk in $_dfe-f-stat-tints {
+  .dfe-f-stat-card--tint-#{$slug} {
+    background: govuk-colour($govuk, $variant: 'tint-95');
+    border: 1px solid govuk-functional-colour(border);
+    border-bottom: 4px solid govuk-colour($govuk);
+  }
+}
+
+/// Grey: neutral bar matches outlined badge (`black` tint-50).
+.dfe-f-stat-card--tint-grey {
+  background: govuk-colour('black', $variant: 'tint-95');
+  border: 1px solid govuk-functional-colour(border);
+  border-bottom: 4px solid govuk-colour('black', $variant: 'tint-50');
+}

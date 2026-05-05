@@ -1,0 +1,163 @@
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-one-quarter">
+    @await Html.PartialAsync("_ContributingSectionLinks")
+  </div>
+  <div class="govuk-grid-column-three-quarters">
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Contribution process</h1>
+    <p class="govuk-body">
+      How proposals become maintained components — aligned with the <a class="govuk-link" href="https://design.education.gov.uk/design-system/dfe-frontend/contribute">DfE Design Manual</a>. Technical conventions for implementation are defined under <a class="govuk-link" href="/contributing/frontend-standards">Frontend standards</a>.
+    </p>
+    <p class="govuk-body">
+      For backlog priorities and areas where help is especially welcome, see <a class="govuk-link" href="/contributing/priorities">Priorities</a> (including <a class="govuk-link" href="/contributing/priorities#components-we-need-help-with">components we need help with</a>). For work already in flight, see <strong>Working on</strong> on the <a class="govuk-link" href="/contributing#working-on">Contributing overview</a>.
+    </p>
+
+    <h2 class="govuk-heading-l govuk-!-margin-top-8 govuk-!-margin-bottom-2" id="contribution-criteria">Contribution criteria</h2>
+    <p class="govuk-body">
+      Before we adopt a new component or pattern (or make a substantial change), it should satisfy the checks below — consistent with the <a class="govuk-link" href="https://design.education.gov.uk/design-system/dfe-frontend/contribute">Design Manual</a>.
+    </p>
+
+    <h3 class="govuk-heading-m govuk-!-margin-top-6">Useful</h3>
+    <p class="govuk-body">
+      You can show that other DfE teams or services would benefit — user research, prototypes or production usage, screenshots, or links to implementations.
+    </p>
+
+    <h3 class="govuk-heading-m govuk-!-margin-top-6">Unique</h3>
+    <p class="govuk-body">
+      It should not duplicate something already covered well by <a class="govuk-link" href="https://design-system.service.gov.uk/">GOV.UK Design System</a> or existing DfE guidance unless there is a clear departmental need for a distinct variant.
+    </p>
+
+    <h3 class="govuk-heading-m govuk-!-margin-top-6">Broad benefit</h3>
+    <p class="govuk-body">
+      Other user groups doing similar tasks should be able to reuse the solution — avoid one-off layouts unless explicitly scoped as experimental.
+    </p>
+
+    <h3 class="govuk-heading-m govuk-!-margin-top-6">Technical requirements</h3>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Open source and reusable from published packages with clear guidance.</li>
+      <li>No proprietary or closed-source runtime dependencies.</li>
+      <li>No paid licences required for consumers.</li>
+      <li>Accessible by default; serious accessibility defects addressed before wide rollout.</li>
+    </ul>
+
+    <p class="govuk-body">
+      At early stages, prioritise <strong>evidence of user need</strong> — avoid final polish before the idea has been discussed.
+    </p>
+
+    <h2 class="govuk-heading-l govuk-!-margin-top-8 govuk-!-margin-bottom-2" id="contribution-flow">End-to-end flow</h2>
+    <p class="govuk-body">
+      Small fixes (typos, bugs, tests, docs) may go straight to a pull request. Larger work typically follows the stages below. They use the same <a class="govuk-link" href="/components/timeline">Timeline</a> pattern as the component docs (<code class="govuk-body-s">dfe-f-timeline</code>) so the journey reads top to bottom like a history or audit trail.
+    </p>
+
+    <ol class="dfe-f-timeline govuk-!-margin-top-4 govuk-!-margin-bottom-0">
+      <li class="dfe-f-timeline__item">
+        <h3 class="govuk-heading-s dfe-f-timeline__title">Idea</h3>
+        <p class="dfe-f-timeline__meta govuk-body-s">Propose</p>
+        <p class="govuk-body">Present the idea and evidence (community or GitHub issue).</p>
+      </li>
+      <li class="dfe-f-timeline__item">
+        <h3 class="govuk-heading-s dfe-f-timeline__title">Research and evidence</h3>
+        <p class="dfe-f-timeline__meta govuk-body-s">Evidence</p>
+        <p class="govuk-body">Gather or validate supporting research.</p>
+      </li>
+      <li class="dfe-f-timeline__item">
+        <h3 class="govuk-heading-s dfe-f-timeline__title">Working group review</h3>
+        <p class="dfe-f-timeline__meta govuk-body-s">Fit and criteria</p>
+        <p class="govuk-body">Check alignment with contribution criteria; agree whether to proceed to design.</p>
+      </li>
+      <li class="dfe-f-timeline__item">
+        <h3 class="govuk-heading-s dfe-f-timeline__title">Design</h3>
+        <p class="dfe-f-timeline__meta govuk-body-s">Design</p>
+        <p class="govuk-body">Produce designs that meet accessibility and reuse expectations.</p>
+      </li>
+      <li class="dfe-f-timeline__item">
+        <h3 class="govuk-heading-s dfe-f-timeline__title">Test with users</h3>
+        <p class="dfe-f-timeline__meta govuk-body-s">User research</p>
+        <p class="govuk-body">Validate the approach where appropriate.</p>
+      </li>
+      <li class="dfe-f-timeline__item">
+        <h3 class="govuk-heading-s dfe-f-timeline__title">Working group review</h3>
+        <p class="dfe-f-timeline__meta govuk-body-s">Before build</p>
+        <p class="govuk-body">Second gate: sign-off to move into implementation.</p>
+      </li>
+      <li class="dfe-f-timeline__item">
+        <h3 class="govuk-heading-s dfe-f-timeline__title">Build</h3>
+        <p class="dfe-f-timeline__meta govuk-body-s">Implement</p>
+        <p class="govuk-body">Implement in the public repository (Sass, JavaScript, Nunjucks, Prototype Kit plugin, ASP.NET Core where relevant), with tests and guidance.</p>
+      </li>
+      <li class="dfe-f-timeline__item">
+        <h3 class="govuk-heading-s dfe-f-timeline__title">Accessibility audit</h3>
+        <p class="dfe-f-timeline__meta govuk-body-s">Quality</p>
+        <p class="govuk-body">Meet the WCAG bar before reliance in live journeys.</p>
+      </li>
+      <li class="dfe-f-timeline__item">
+        <h3 class="govuk-heading-s dfe-f-timeline__title">Test the implementation</h3>
+        <p class="dfe-f-timeline__meta govuk-body-s">Validate</p>
+        <p class="govuk-body">Exercise the implementation in realistic service conditions where possible.</p>
+      </li>
+      <li class="dfe-f-timeline__item">
+        <h3 class="govuk-heading-s dfe-f-timeline__title">Approval</h3>
+        <p class="dfe-f-timeline__meta govuk-body-s">Sign-off</p>
+        <p class="govuk-body">Working group approval for recommended use.</p>
+      </li>
+      <li class="dfe-f-timeline__item">
+        <h3 class="govuk-heading-s dfe-f-timeline__title">Publish and maintain</h3>
+        <p class="dfe-f-timeline__meta govuk-body-s">Release</p>
+        <p class="govuk-body">Ship npm and NuGet releases, update this documentation site, and iterate from feedback.</p>
+      </li>
+    </ol>
+
+    <h2 class="govuk-heading-l govuk-!-margin-top-8 govuk-!-margin-bottom-2" id="contributor-checklist">Contributor checklist</h2>
+    <p class="govuk-body">
+      Use this before you open or update a <strong>pull request</strong> in <a class="govuk-link" href="https://github.com/DFE-Digital/dfe-frontend" rel="noopener noreferrer">DFE-Digital/dfe-frontend</a>. It brings together the <a class="govuk-link" href="https://design.education.gov.uk/design-system/dfe-frontend/contribute">Design Manual</a> expectations, the <a class="govuk-link" href="#contribution-flow">end-to-end flow</a> above, <a class="govuk-link" href="/contributing/frontend-standards">Frontend standards</a>, and the <a class="govuk-link" href="/documentation">Technical documentation</a> (accessibility, tests, repository workflow). Skip items that clearly do not apply to a tiny fix (typos, one-line docs).
+    </p>
+
+    <h3 class="govuk-heading-m govuk-!-margin-top-6">Scope, design, and issue</h3>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Confirm the change fits <a class="govuk-link" href="#contribution-criteria">contribution criteria</a> and the <a class="govuk-link" href="https://design.education.gov.uk/design-system/dfe-frontend/contribute">DfE Design Manual — Contribute</a> (evidence, reuse, not duplicating GOV.UK without need).</li>
+      <li>For non-trivial work, there is a <strong>GitHub issue</strong> (or agreed thread) describing intent and acceptance; link it from the PR.</li>
+      <li>Substantive design or policy questions go through the working group / Design Manual route where required — not only a silent code change.</li>
+    </ul>
+
+    <h3 class="govuk-heading-m govuk-!-margin-top-6">Local environment</h3>
+    <ul class="govuk-list govuk-list--bullet">
+      <li><strong>Node.js 20+</strong> and a clean <code class="govuk-body">npm install</code> at the <strong>repository root</strong>.</li>
+      <li>If you change the ASP.NET Core RCL, you have the <strong>.NET 10 SDK</strong> and can run the .NET tests when relevant.</li>
+      <li>Feature branch from the current default branch; keep the PR focused on <strong>one main topic</strong> where possible.</li>
+    </ul>
+
+    <h3 class="govuk-heading-m govuk-!-margin-top-6">Code, style, and linting</h3>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Follow <a class="govuk-link" href="/contributing/frontend-standards">Frontend standards</a> (BEM <code class="govuk-body">dfe-f-</code> naming, Sass structure, <code class="govuk-body">data-module</code>, progressive enhancement, GOV.UK major line).</li>
+      <li>From the repo root, run <code class="govuk-body">npm run lint</code> (ESLint) and fix new violations in files you touch.</li>
+      <li>Run <code class="govuk-body">npm run build</code> — the monorepo must still build; use <code class="govuk-body">npm run build:dfe</code> or <code class="govuk-body">npm run build -w @@dfedigital/dfe-frontend</code> when you only need the core package while iterating.</li>
+    </ul>
+
+    <h3 class="govuk-heading-m govuk-!-margin-top-6">Accessibility</h3>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Library output must support WCAG 2.2 AA where we claim support. See <a class="govuk-link" href="/documentation#accessibility">Technical documentation</a> under Accessibility for the contributor bar, axe coverage, and manual checks.</li>
+      <li>When markup or macros change, <strong>extend or add</strong> tests in <code class="govuk-body">html-smoke-a11y</code> and <code class="govuk-body">macros-a11y</code> as appropriate; do not merge obvious axe failures.</li>
+      <li>For behaviour or focus changes, <strong>manually</strong> test keyboard, modals, and a quick screen-reader pass where it matters.</li>
+    </ul>
+
+    <h3 class="govuk-heading-m govuk-!-margin-top-6">Tests</h3>
+    <ul class="govuk-list govuk-list--bullet">
+      <li><code class="govuk-body">npm run test</code> passes — add or update unit tests for JS, and integration-style tests for output you change.</li>
+      <li>Before large or cross-cutting changes, run <code class="govuk-body">npm run test:all</code> (includes Playwright and .NET RCL tests) or expect to fix CI if those jobs fail.</li>
+      <li>Details: <a class="govuk-link" href="/documentation#tests">Technical documentation — Tests</a>.</li>
+    </ul>
+
+    <h3 class="govuk-heading-m govuk-!-margin-top-6">Documentation and packages</h3>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>User-facing component or API changes need updates in the <strong>design-system documentation</strong> app (this site’s <code class="govuk-body">Content/components</code> and related pages) in the same change or a follow-up you link to.</li>
+      <li>Align <strong>spec</strong> or release notes in <code class="govuk-body">spec/</code> when the product story or versioning needs it.</li>
+      <li>Consumer impact (breaking HTML, new required assets) is called out in the PR for reviewers and release notes.</li>
+    </ul>
+
+    <h3 class="govuk-heading-m govuk-!-margin-top-6">Pull request</h3>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Description states <strong>what</strong> changed, <strong>why</strong>, and any risk for teams using npm or NuGet.</li>
+      <li>Visual or macro changes: <strong>screenshots</strong> or short before/after notes when that speeds review.</li>
+      <li>Request review when <code class="govuk-body">build</code>, <code class="govuk-body">lint</code>, and <code class="govuk-body">test</code> are green locally (or you note why not, for example environment-only failure).</li>
+    </ul>
+  </div>
+</div>

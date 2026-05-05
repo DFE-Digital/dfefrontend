@@ -1,0 +1,11 @@
+@use "govuk-frontend/dist/govuk/objects/width-container" as *;
+
+/// App shell content container. Pair with `govuk-width-container` and the wide
+/// modifier for a 1100px max-width grid (GOV.UK default is narrower).
+.dfe-f-app-container {
+  box-sizing: border-box;
+}
+
+.dfe-f-app-container.dfe-f-app-container--wide.govuk-width-container {
+  @include govuk-width-container(1100px);
+}

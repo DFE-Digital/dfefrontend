@@ -1,0 +1,29 @@
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-one-quarter">
+    @await Html.PartialAsync("_StylesSectionLinks")
+  </div>
+  <div class="govuk-grid-column-three-quarters">
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Sass API</h1>
+
+    <p class="govuk-body">
+      The <strong>@@dfedigital/dfe-frontend</strong> package publishes Sass entrypoints that layer on top of GOV.UK Frontend. Your build must compile Sass with load paths that include <code class="govuk-body">node_modules</code>.
+    </p>
+
+    <h2 class="govuk-heading-m">Full stylesheet</h2>
+    <p class="govuk-body">Import GOV.UK first, then DfE — for example:</p>
+    <pre class="govuk-body" style="white-space:pre-wrap;background:#f3f2f1;padding:1rem;overflow:auto;"><code>@@use "govuk-frontend/dist/govuk/index" as govuk;
+@@use "@@dfedigital/dfe-frontend/dfe.scss" as dfe;</code></pre>
+    <p class="govuk-body">The published <code class="govuk-body">dfe.scss</code> forwards settings, tools, brand helpers and component styles (card, stat card, table, header, badge, and so on).</p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Selective adoption</h2>
+    <p class="govuk-body govuk-!-margin-bottom-0">
+      You can adopt individual concerns (for example only component partials) if your bundler supports granular <code class="govuk-body">@@use</code> — keep GOV.UK as the foundation and avoid duplicating compiled GOV.UK CSS inside DfE packages.
+    </p>
+
+    <div class="govuk-inset-text govuk-!-margin-top-8 govuk-!-margin-bottom-0">
+      <p class="govuk-body govuk-!-margin-bottom-0">
+        For pre-built CSS instead of Sass, see <a class="govuk-link" href="/getting-started/compiled-css-and-js">Compiled CSS and JavaScript</a>. For ASP.NET Core, see <a class="govuk-link" href="/getting-started/aspnet-core">ASP.NET Core</a>.
+      </p>
+    </div>
+  </div>
+</div>

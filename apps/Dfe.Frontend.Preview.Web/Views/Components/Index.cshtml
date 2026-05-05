@@ -1,0 +1,111 @@
+@model IReadOnlyList<Dfe.Frontend.Preview.Web.Models.ComponentSummary>
+@{
+    ViewData["Title"] = "Components";
+}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-one-quarter">
+    @{
+      var contentsLinks = new[]
+      {
+        new DocsSideNavLink { Href = "#overview", Text = "Overview" },
+        new DocsSideNavLink { Href = "#before-using-a-component", Text = "Before using a component" },
+        new DocsSideNavLink { Href = "#using-components-in-your-service", Text = "Using components in your service" },
+        new DocsSideNavLink { Href = "#planned-components", Text = "Planned components" },
+      };
+    }
+    @await Html.PartialAsync("_DocsSideNav", new DocsSideNavModel
+    {
+      AriaLabel = "On this page",
+      Heading = "Contents",
+      PanelId = "dfe-docs-components-index-contents",
+      Links = contentsLinks,
+    })
+
+    @await Html.PartialAsync("_AllComponentsNav", Model)
+  </div>
+  <div class="govuk-grid-column-three-quarters">
+    <div id="overview">
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Components</h1>
+      <p class="govuk-body">
+        Use components to build consistent DfE services.
+      </p>
+      <p class="govuk-body">
+        DfE Frontend components build on GOV.UK Frontend. They should only be used when there is a clear DfE need that is not already met by the GOV.UK Design System.
+      </p>
+      <p class="govuk-body govuk-!-margin-bottom-2">Each component page explains:</p>
+      <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-4">
+        <li>when to use it</li>
+        <li>when not to use it</li>
+        <li>how it works</li>
+        <li>how it behaves on different screen sizes</li>
+        <li>how to use it accessibly</li>
+        <li>how to add it to your service</li>
+      </ul>
+      <p class="govuk-body govuk-!-margin-bottom-0">
+        Most component pages include a live example and code you can copy.
+      </p>
+    </div>
+
+    <div id="before-using-a-component" class="govuk-!-margin-top-8">
+      <h2 class="govuk-heading-l govuk-!-margin-bottom-4">Before using a component</h2>
+      <p class="govuk-body">
+        Use <a class="govuk-link" href="https://design-system.service.gov.uk/">GOV.UK Design System</a> components first.
+      </p>
+      <p class="govuk-body govuk-!-margin-bottom-2">Only use a DfE component when:</p>
+      <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-4">
+        <li>GOV.UK does not provide the component you need</li>
+        <li>the component solves a common DfE problem</li>
+        <li>the component has been agreed for use across DfE services</li>
+      </ul>
+      <p class="govuk-body govuk-!-margin-bottom-0">
+        Do not create your own version of a component if GOV.UK Frontend or DfE Frontend already provides one.
+      </p>
+    </div>
+
+    <div id="using-components-in-your-service" class="govuk-!-margin-top-8">
+      <h2 class="govuk-heading-l govuk-!-margin-bottom-4">Using components in your service</h2>
+      <p class="govuk-body">
+        DfE Frontend components are available from the <a class="govuk-link" href="https://github.com/DFE-Digital/dfe-frontend">dfe-frontend</a> package.
+      </p>
+      <p class="govuk-body govuk-!-margin-bottom-2">Depending on the component, this may include:</p>
+      <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-4">
+        <li>Sass</li>
+        <li>JavaScript</li>
+        <li>Nunjucks macros</li>
+        <li>HTML examples</li>
+        <li>ASP.NET Core examples</li>
+      </ul>
+      <p class="govuk-body">
+        Use the <a class="govuk-link" href="/getting-started">Getting started</a> section to install DfE Frontend in your service.
+      </p>
+      <p class="govuk-body govuk-!-margin-bottom-0">
+        Use the <a class="govuk-link" href="/styles">Styles</a> section for guidance on colour, typography, spacing, layout, icons and Sass.
+      </p>
+    </div>
+
+    <div id="planned-components" class="govuk-!-margin-top-8">
+      <h2 class="govuk-heading-l govuk-!-margin-bottom-4">Planned components</h2>
+      <p class="govuk-body">
+        These components are planned but not yet fully documented or ready for wider use.
+      </p>
+      <p class="govuk-body govuk-!-margin-bottom-4">
+        Use the All components list to view components that are already documented.
+      </p>
+
+      <h3 class="govuk-heading-m govuk-!-margin-bottom-2">Subnav</h3>
+      <p class="govuk-body govuk-!-margin-bottom-6">
+        A navigation component for moving between pages in the same section.
+      </p>
+
+      <h3 class="govuk-heading-m govuk-!-margin-bottom-2">Toggle section</h3>
+      <p class="govuk-body govuk-!-margin-bottom-6">
+        A component for showing and hiding related content on a page.
+      </p>
+
+      <h3 class="govuk-heading-m govuk-!-margin-bottom-2">Dropdown button</h3>
+      <p class="govuk-body govuk-!-margin-bottom-0">
+        A button that opens a list of related actions.
+      </p>
+    </div>
+  </div>
+</div>

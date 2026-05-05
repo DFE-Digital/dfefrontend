@@ -1,0 +1,26 @@
+@{
+  var current = ViewData["StylesPage"]?.ToString() ?? "";
+  var sectionLinks = new (string Key, string Href, string Label)[]
+  {
+    ("overview", "/styles", "Overview"),
+    ("brand", "/styles/brand-and-colours", "Brand and colours"),
+    ("typography", "/styles/typography", "Typography"),
+    ("spacing", "/styles/spacing-and-layout", "Spacing and layout"),
+    ("utilities", "/styles/utilities", "Utilities"),
+    ("icons", "/styles/icons", "Icons"),
+    ("sass", "/styles/sass", "Sass API")
+  };
+  var links = sectionLinks.Select(item => new DocsSideNavLink
+  {
+    Href = item.Href,
+    Text = item.Label,
+    Current = current == item.Key,
+  }).ToList();
+}
+@await Html.PartialAsync("_DocsSideNav", new DocsSideNavModel
+{
+  AriaLabel = "Styles sections",
+  Heading = "In this section",
+  PanelId = "dfe-docs-styles-section-nav",
+  Links = links,
+})

@@ -1,0 +1,23 @@
+{% extends "layouts/main.html" %}
+
+{% set bodyClasses = "govuk-template__body use-dfe-brand" %}
+
+{% block pageTitle %}DfE service — {{ serviceName | default("Example") }}{% endblock %}
+
+{% block header %}
+{{ dfeHeader({
+  serviceName: serviceName | default("Example service"),
+  serviceUrl: serviceUrl | default("/"),
+  navigation: navigation | default([]),
+  logoSrc: "/extension-assets/@dfedigital/dfe-frontend/dist/dfe-logo-white.png"
+}) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">{{ heading | default("Service page") }}</h1>
+    <p class="govuk-body">{{ intro | default("Use this template for transactional DfE service pages with the DfE header and Inter brand.") }}</p>
+  </div>
+</div>
+{% endblock %}

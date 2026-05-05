@@ -1,0 +1,15 @@
+{% macro dfeSubNavigation(params) %}
+{% set _navClass = "dfe-f-sub-navigation" %}
+{% if params.classes %}
+{% set _navClass = _navClass ~ " " ~ (params.classes | trim) %}
+{% endif %}
+<nav class="{{ _navClass }}" {% if params.ariaLabel %}aria-label="{{ params.ariaLabel | e }}"{% endif %}>
+  <ul class="dfe-f-sub-navigation__list">
+    {% for item in params.items %}
+    <li class="dfe-f-sub-navigation__item">
+      <a class="dfe-f-sub-navigation__link govuk-link" href="{{ item.href | e }}"{% if item.active or item.current %} aria-current="page"{% endif %}>{{ item.text | e }}</a>
+    </li>
+    {% endfor %}
+  </ul>
+</nav>
+{% endmacro %}

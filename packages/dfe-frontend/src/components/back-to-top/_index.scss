@@ -1,0 +1,20 @@
+@use "govuk-frontend/dist/govuk/helpers/typography" as *;
+
+// Match `.govuk-body` / default paragraph size from GOV.UK Frontend type scale.
+.dfe-f-back-to-top {
+  @include govuk-font(19);
+  display: inline-block;
+}
+
+.dfe-f-back-to-top--fixed {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 100;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dfe-f-back-to-top {
+    transition: none;
+  }
+}

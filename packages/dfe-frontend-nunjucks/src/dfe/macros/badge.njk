@@ -1,0 +1,4 @@
+{% macro dfeBadge(params) %}
+{% set colour = params.colour | default("default") %}
+<span class="dfe-f-badge{% if colour != "default" %} dfe-f-badge--{{ colour | e }}{% endif %}{% if params.small %} dfe-f-badge--small{% endif %}">{{ params.text | e }}</span>
+{% endmacro %}

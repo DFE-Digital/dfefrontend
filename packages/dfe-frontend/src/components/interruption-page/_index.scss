@@ -1,0 +1,56 @@
+@use 'govuk-frontend/dist/govuk/helpers/colour' as *;
+@use '../../helpers/spacing' as *;
+
+/// Full-page interruption panel on brand blue — copy must use inverse (white) typography,
+/// `govuk-link--inverse` behaviour for links, and `govuk-button--inverse` for primary actions.
+
+.dfe-f-interruption {
+  padding: dfe-spacing(6);
+  background-color: govuk-colour('blue');
+  color: govuk-colour('white');
+}
+
+.dfe-f-interruption__heading {
+  margin-top: 0;
+  color: govuk-colour('white');
+}
+
+// GOV.UK body / heading classes set explicit dark text colours — reset for blue surface
+.dfe-f-interruption .govuk-body,
+.dfe-f-interruption .govuk-body-m,
+.dfe-f-interruption .govuk-body-l,
+.dfe-f-interruption .govuk-body-s,
+.dfe-f-interruption .govuk-body-lead {
+  color: govuk-colour('white');
+}
+
+.dfe-f-interruption .govuk-heading-xl,
+.dfe-f-interruption .govuk-heading-l,
+.dfe-f-interruption .govuk-heading-m,
+.dfe-f-interruption .govuk-heading-s {
+  color: govuk-colour('white');
+}
+
+// Inline links in body/html slots — same as `govuk-link govuk-link--inverse`
+.dfe-f-interruption .govuk-link:not(.govuk-button) {
+  &:link,
+  &:visited {
+    color: govuk-colour('white');
+  }
+
+  &:focus {
+    color: govuk-functional-colour(focus-text);
+  }
+
+  &:hover {
+    color: govuk-colour('white');
+    text-decoration-thickness: max(3px, 0.1875rem, 0.12em);
+  }
+}
+
+.dfe-f-interruption__actions {
+  margin-top: dfe-spacing(4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: dfe-spacing(2);
+}

@@ -1,0 +1,9 @@
+/// DfE design tokens (screen sizes use rem; reference GOV.UK spacing scale).
+$dfe-brand-blue: #1d70b8;
+
+:root {
+  --dfe-brand-blue: #{$dfe-brand-blue};
+  --dfe-brand-font-family: 'Inter', 'Helvetica Neue', 'Arial', sans-serif;
+  --dfe-brand-header-background: #{$dfe-brand-blue};
+  --dfe-brand-header-link-colour: #ffffff;
+}

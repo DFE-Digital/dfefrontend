@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm install
+      - run: npm run build
+      - run: npm run test
+      - run: npx playwright install chromium --with-deps
+      - run: npm run test:e2e
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet test tests/Dfe.Frontend.AspNetCore.Tests/Dfe.Frontend.AspNetCore.Tests.csproj --verbosity minimal
+      - run: npm run lint

@@ -1,0 +1,31 @@
+{% macro dfeMasthead(params) %}
+{% set variant = params.variant | default("page") %}
+{% set modifier = "dfe-f-masthead--product" if variant == "product" else "dfe-f-masthead--page" %}
+{% set classes = ("dfe-f-masthead " ~ modifier ~ " " ~ (params.classes or "")) | trim %}
+{% set _inner = (params.containerClasses | default("govuk-width-container")) ~ " dfe-f-masthead__inner" %}
+<div class="{{ classes }}" {%- for attr, val in (params.attributes or {}) %} {{ attr }}="{{ val | e }}"{% endfor %}>
+  <div class="{{ _inner }}">
+    {% if params.breadcrumbsHtml %}
+      {{ params.breadcrumbsHtml | safe }}
+    {% endif %}
+    {% if params.backLinkHtml %}
+      {{ params.backLinkHtml | safe }}
+    {% endif %}
+    {% if params.title %}
+      {% set _h1Top = " govuk-!-margin-top-4" if (params.breadcrumbsHtml or params.backLinkHtml) else "" %}
+      {% set _h1Bottom = " govuk-!-margin-bottom-4" if (params.description or params.html) else " govuk-!-margin-bottom-0" %}
+      <h1 class="govuk-heading-xl{{ _h1Top }}{{ _h1Bottom }}">{{ params.title | e }}</h1>
+    {% endif %}
+    {% if params.description %}
+      {% if variant == "product" %}
+        <p class="govuk-body">{{ params.description | e }}</p>
+      {% else %}
+        <p class="govuk-body {% if params.html %}govuk-!-margin-bottom-4{% else %}govuk-!-margin-bottom-0{% endif %}">{{ params.description | e }}</p>
+      {% endif %}
+    {% endif %}
+    {% if params.html %}
+      {{ params.html | safe }}
+    {% endif %}
+  </div>
+</div>
+{% endmacro %}

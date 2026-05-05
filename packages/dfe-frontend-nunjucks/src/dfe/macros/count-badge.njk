@@ -1,0 +1,6 @@
+{% macro dfeCountBadge(params) %}
+{% set n = params.count | default(0) | int %}
+{% if n > 0 %}
+<span class="dfe-f-count-badge" aria-label="{{ params.label | e }}">{% if n > 99 %}99+{% else %}{{ n }}{% endif %}</span>
+{% endif %}
+{% endmacro %}

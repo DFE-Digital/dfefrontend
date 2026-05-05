@@ -1,0 +1,403 @@
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment PreviewEnvironment
+@{
+  var title = ViewData["Title"] as string ?? "DfE Frontend";
+  var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+  var action = ViewContext.RouteData.Values["action"]?.ToString();
+  var isDocsHomeProduct = string.Equals(controller, "Home", StringComparison.OrdinalIgnoreCase)
+    && string.Equals(action, "Index", StringComparison.OrdinalIgnoreCase);
+  ViewData["DocsHomeProduct"] = isDocsHomeProduct;
+}
+<!DOCTYPE html>
+<html lang="en" class="govuk-template govuk-template--rebranded">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="~/images/favicon.ico" type="image/x-icon" asp-append-version="true" />
+  <title>@title – DfE Frontend</title>
+  @* Inter — official distribution https://rsms.me/inter/ (matches DfE brand typography) *@
+  <link rel="preconnect" href="https://rsms.me/" />
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+  @* Pin to same major line as dfe-frontend’s govuk-frontend dependency — see https://design-system.service.gov.uk/components/ *@
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/govuk-frontend@6.1.0/dist/govuk/govuk-frontend.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="~/_content/DfEDigital.Frontend.AspNetCore/dfe/dfe.min.css" asp-append-version="true" />
+  @await RenderSectionAsync("Styles", required: false)
+  <style>
+    /* Base stack on body; rsms Inter / InterVariable loaded above */
+    .use-dfe-brand {
+      font-family: Inter, sans-serif;
+      font-feature-settings: 'liga' 1, 'calt' 1; /* Chrome ligatures */
+    }
+    @@supports (font-variation-settings: normal) {
+      .use-dfe-brand {
+        font-family: InterVariable, sans-serif;
+      }
+    }
+    .js-enabled .no-js-only { display: none !important; }
+    body:not(.js-enabled) .js-only { display: none !important; }
+    /* Step-by-step guidance blocks */
+    .dfe-docs-step {
+      border-left: 4px solid #1d70b8;
+      padding-left: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .dfe-docs-step__title {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .dfe-docs-step__number {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2rem;
+      height: 2rem;
+      padding: 0 0.35rem;
+      border-radius: 999px;
+      background: #1d70b8;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1;
+    }
+    .dfe-docs-step__body :last-child {
+      margin-bottom: 0;
+    }
+
+    /* Component examples — pattern aligned with GOV.UK Design System (app-example / app-example-wrapper) */
+    .dfe-docs-example-wrapper {
+      margin-top: 1.5rem;
+      margin-bottom: 2rem;
+      border: 1px solid #b1b4b6;
+    }
+    @@media (min-width: 40.0625em) {
+      .dfe-docs-example-wrapper {
+        margin-top: 2rem;
+        margin-bottom: 2.5rem;
+      }
+    }
+    .dfe-docs-example {
+      position: relative;
+      font-size: 1rem;
+      line-height: 1.5;
+      background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAJUlEQVQoU2P88ePHfwY0wMHBwYguxjgUFKI7GsTH5m4M3w1ChQAZTSeO0/AZpgAAAABJRU5ErkJggg==") repeat;
+    }
+    .dfe-docs-example--tabs {
+      margin-bottom: 0;
+    }
+    .dfe-docs-example__toolbar {
+      padding: 10px;
+      border-bottom: 1px solid #b1b4b6;
+      background: #ffffff;
+    }
+    .dfe-docs-example__new-window {
+      font-size: 1rem;
+    }
+    .dfe-docs-example__canvas {
+      margin: 0;
+      padding: 15px;
+      overflow: auto;
+    }
+    .dfe-docs-example__preview {
+      box-sizing: border-box;
+      background: #ffffff;
+      border: 1px solid #b1b4b6;
+      padding: 15px;
+      min-height: 80px;
+      max-width: 100%;
+      overflow: auto;
+    }
+    /* Full-bleed previews — interruption page and similar panels fill the frame (no double chrome). */
+    .dfe-docs-example--flush-preview .dfe-docs-example__canvas {
+      padding: 0;
+    }
+    .dfe-docs-example--flush-preview .dfe-docs-example__preview {
+      border: none;
+      padding: 0;
+      min-height: 0;
+      background: transparent;
+    }
+    .dfe-docs-example__tabs-wrap {
+      border-top: 1px solid #b1b4b6;
+      background: #ffffff;
+    }
+
+    /* Code format tabs (replaces govuk-tabs on component examples) */
+    .dfe-docs-code-tabs {
+      margin: 0;
+    }
+    .dfe-docs-code-tabs__list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 2px;
+      margin: 0;
+      padding: 6px 8px 0;
+      list-style: none;
+      background: #f3f2f1;
+      border-bottom: 1px solid #b1b4b6;
+    }
+    .dfe-docs-code-tabs__item {
+      margin: 0;
+    }
+    .dfe-docs-code-tabs__tab {
+      box-sizing: border-box;
+      position: relative;
+      margin: 0;
+      padding: 10px 18px 12px;
+      border: 1px solid transparent;
+      border-bottom: 0;
+      border-radius: 4px 4px 0 0;
+      background: transparent;
+      font-size: 1rem;
+      line-height: 1.25;
+      font-weight: 400;
+      font-family: inherit;
+      color: #1d70b8;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.12em;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    @@media (min-width: 40.0625em) {
+      .dfe-docs-code-tabs__tab {
+        font-size: 1.0625rem;
+        line-height: 1.2941176471;
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+    }
+    .dfe-docs-code-tabs__tab:hover {
+      background: rgba(255, 255, 255, 0.65);
+      color: #003078;
+    }
+    .dfe-docs-code-tabs__tab:focus {
+      outline: 3px solid transparent;
+      color: #0b0c0c;
+      background-color: #fd0;
+      box-shadow: 0 -2px #fd0, 0 4px #0b0c0c;
+      text-decoration: none;
+      border-color: transparent;
+    }
+    .dfe-docs-code-tabs__tab[aria-selected='true'],
+    .dfe-docs-code-tabs__tab.dfe-docs-code-tabs__tab--selected {
+      background: #ffffff;
+      border-color: #b1b4b6;
+      border-bottom: 1px solid #ffffff;
+      margin-bottom: -1px;
+      padding-bottom: 13px;
+      font-weight: 700;
+      color: #0b0c0c;
+      text-decoration: none;
+      z-index: 1;
+    }
+    .dfe-docs-code-tabs__body {
+      border: 1px solid #b1b4b6;
+      border-top: 0;
+      background: #ffffff;
+    }
+    .dfe-docs-code-tabs__panel {
+      margin: 0;
+      padding: 0;
+    }
+    .dfe-docs-code-tabs__panels {
+      margin: 0;
+    }
+    .dfe-docs-code-tabs__empty {
+      margin: 0;
+      border: 0;
+      border-top: 1px solid #b1b4b6;
+      background: #ffffff;
+    }
+
+    .dfe-docs-example__code {
+      position: relative;
+      margin: 0;
+      border: 0;
+      background: #f3f2f1;
+    }
+    .dfe-docs-code-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 8px 10px;
+      border-bottom: 1px solid #b1b4b6;
+      background: #ffffff;
+    }
+    .dfe-docs-code-copy.govuk-button--secondary {
+      margin-bottom: 0;
+      padding: 4px 10px;
+      font-size: 1rem;
+      line-height: 1.25;
+      box-shadow: 0 1px 0 #0b0c0c;
+    }
+    .dfe-docs-example__pre {
+      margin: 0;
+      padding: 1rem 1rem 1.25rem;
+      overflow: auto;
+      max-height: 32rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #f3f2f1;
+      font-size: 1rem;
+      line-height: 1.5;
+      font-family: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+      tab-size: 2;
+    }
+    .dfe-docs-example__code-inner {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Preview app only — full-width strip above global header; inner width matches main grid */
+    .dfe-f-preview-banner {
+      box-sizing: border-box;
+      width: 100%;
+      margin: 0;
+      padding: 0.5rem 0;
+      background: #d4351c;
+      color: #ffffff;
+    }
+    .dfe-f-preview-banner__text {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.5;
+      font-weight: 700;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body class="govuk-template__body govuk-body use-dfe-brand">
+  <script>document.body.className += ' js-enabled'</script>
+  <a href="#main-content" class="govuk-skip-link">Skip to main content</a>
+
+  @if (PreviewEnvironment.IsDevelopment())
+  {
+    <div class="dfe-f-preview-banner" role="status" aria-label="Local preview environment">
+      <div class="dfe-f-app-container dfe-f-app-container--wide govuk-width-container">
+        <p class="dfe-f-preview-banner__text">Local preview using Dfe.Frontend.AspNetCore</p>
+      </div>
+    </div>
+  }
+
+  <header class="govuk-header" role="banner" data-module="govuk-header">
+    @await Html.PartialAsync("_GovUkHeader")
+  </header>
+  @await Html.PartialAsync("_ServiceNavigation")
+
+  @if (isDocsHomeProduct)
+  {
+    @await Html.PartialAsync("_MastheadProduct")
+  }
+
+  @if (!isDocsHomeProduct && ViewData["Breadcrumbs"] is IList<(string Text, string? Href)> layoutCrumbs && layoutCrumbs.Count > 0)
+  {
+    <div class="dfe-f-app-container dfe-f-app-container--wide govuk-width-container">
+      <nav class="govuk-breadcrumbs" aria-label="Breadcrumb">
+        <ol class="govuk-breadcrumbs__list">
+          @foreach (var (text, href) in layoutCrumbs)
+          {
+            <li class="govuk-breadcrumbs__list-item">
+              @if (href is not null)
+              {
+                <a class="govuk-breadcrumbs__link" href="@href">@text</a>
+              }
+              else
+              {
+                @text
+              }
+            </li>
+          }
+        </ol>
+      </nav>
+    </div>
+  }
+
+  <main id="main-content" class="govuk-main-wrapper">
+    <div class="dfe-f-app-container dfe-f-app-container--wide govuk-width-container">
+      @RenderBody()
+    </div>
+  </main>
+
+  @await Html.PartialAsync("_GovUkFooter")
+
+  @* UMD bundle — classic script; govuk-frontend.min.js can surface as ESM in some pipelines *@
+  <script defer src="https://cdn.jsdelivr.net/npm/govuk-frontend@6.1.0/dist/govuk/all.bundle.min.js" crossorigin="anonymous"></script>
+  <script defer src="~/_content/DfEDigital.Frontend.AspNetCore/dfe/dfe-frontend.iife.min.js" asp-append-version="true"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      if (window.GOVUKFrontend?.initAll) window.GOVUKFrontend.initAll();
+      if (window.DfeFrontend?.initAll) window.DfeFrontend.initAll();
+      document.querySelectorAll('[data-dfe-docs-code-tabs]').forEach(function (root) {
+        var tabs = root.querySelectorAll('[role="tab"]');
+        if (!tabs.length) return;
+        var panels = [];
+        for (var i = 0; i < tabs.length; i++) {
+          var cid = tabs[i].getAttribute('aria-controls');
+          panels.push(cid ? document.getElementById(cid) : null);
+        }
+        function activate(index) {
+          for (var j = 0; j < tabs.length; j++) {
+            var on = j === index;
+            tabs[j].setAttribute('aria-selected', on ? 'true' : 'false');
+            tabs[j].tabIndex = on ? 0 : -1;
+            tabs[j].classList.toggle('dfe-docs-code-tabs__tab--selected', on);
+            if (panels[j]) panels[j].hidden = !on;
+          }
+        }
+        for (var t = 0; t < tabs.length; t++) {
+          (function (index) {
+            tabs[index].addEventListener('click', function () {
+              activate(index);
+            });
+            tabs[index].addEventListener('keydown', function (e) {
+              var next = index;
+              if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                e.preventDefault();
+                next = (index + 1) % tabs.length;
+                activate(next);
+                tabs[next].focus();
+              } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                next = (index - 1 + tabs.length) % tabs.length;
+                activate(next);
+                tabs[next].focus();
+              } else if (e.key === 'Home') {
+                e.preventDefault();
+                activate(0);
+                tabs[0].focus();
+              } else if (e.key === 'End') {
+                e.preventDefault();
+                next = tabs.length - 1;
+                activate(next);
+                tabs[next].focus();
+              }
+            });
+          })(t);
+        }
+        activate(0);
+      });
+    });
+  </script>
+  <script>
+    (function () {
+      document.body.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-dfe-docs-copy]');
+        if (!btn || btn.disabled) return;
+        var id = btn.getAttribute('data-dfe-docs-copy');
+        if (!id) return;
+        var el = document.getElementById(id);
+        if (!el || !navigator.clipboard) return;
+        var text = (el.textContent || '').trim();
+        var label = (btn.textContent || '').trim();
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = 'Code copied';
+          setTimeout(function () { btn.textContent = label; }, 2000);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

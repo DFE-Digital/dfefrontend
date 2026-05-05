@@ -1,0 +1,19 @@
+{# GOV.UK publishing-style entry; keep bodyClasses default (no use-dfe-brand). Link onward to a DfE route. #}
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}{{ title | default("Service name") }} — GOV.UK{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">{{ title | default("Service name") }}</h1>
+    <p class="govuk-body-lead">{{ lead | default("Use this page as a GOV.UK start entry that continues into your DfE prototype.") }}</p>
+    <p class="govuk-body">
+      <a class="govuk-button govuk-button--start" href="{{ dfeStartUrl | default("/dfe/start") }}" role="button" draggable="false" data-module="govuk-button">
+        Start now
+        <svg class="govuk-button__start-icon" xmlns="http://www.w3.org/2000/svg" width="17.5" height="19" viewBox="0 0 33 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z"/></svg>
+      </a>
+    </p>
+  </div>
+</div>
+{% endblock %}

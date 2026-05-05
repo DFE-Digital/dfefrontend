@@ -1,0 +1,36 @@
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-one-quarter">
+    @await Html.PartialAsync("_StylesSectionLinks")
+  </div>
+  <div class="govuk-grid-column-three-quarters">
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Spacing and layout</h1>
+
+    <h2 class="govuk-heading-m">Foundation</h2>
+    <p class="govuk-body">Follow GOV.UK layout guidance:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>One column for simple content.</li>
+      <li>Two-thirds width for long-form reading.</li>
+      <li>Three-quarters plus one-quarter for content with side navigation (like these docs).</li>
+      <li>Full width only for dashboards, wide tables or data-heavy views when justified.</li>
+    </ul>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Page width container</h2>
+    <p class="govuk-body">Use <code class="govuk-body">govuk-width-container</code> for the usual centred content column. When you need the wider <strong>1100px</strong> grid (for example dense dashboards or wide tables), add DfE app container classes on the same element:</p>
+    <pre class="govuk-body govuk-!-margin-bottom-0" style="white-space:pre-wrap;background:#f3f2f1;padding:1rem;overflow:auto;"><code>&lt;div class="govuk-width-container dfe-f-app-container dfe-f-app-container--wide"&gt;
+  …
+&lt;/div&gt;</code></pre>
+    <p class="govuk-body govuk-!-margin-top-4">The modifier <code class="govuk-body">dfe-f-app-container--wide</code> re-applies GOV.UK’s width-container behaviour at 1100px, including responsive margins. All three classes are required: <code class="govuk-body">govuk-width-container</code>, <code class="govuk-body">dfe-f-app-container</code>, and <code class="govuk-body">dfe-f-app-container--wide</code>.</p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Grid</h2>
+    <p class="govuk-body">Use GOV.UK grid classes (<code class="govuk-body">govuk-grid-row</code>, <code class="govuk-body">govuk-grid-column-*</code>). Avoid bespoke fixed-width grids inside components.</p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Spacing</h2>
+    <p class="govuk-body">Use the GOV.UK spacing scale via Sass helpers, for example:</p>
+    <pre class="govuk-body" style="white-space:pre-wrap;background:#f3f2f1;padding:1rem;overflow:auto;"><code>padding: govuk-spacing(4);
+margin-bottom: govuk-spacing(6);</code></pre>
+    <p class="govuk-body govuk-!-margin-bottom-0">Avoid arbitrary pixel margins that are not on the scale.</p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Responsive behaviour</h2>
+    <p class="govuk-body govuk-!-margin-bottom-0">Design small-screen first. Test layouts at 320px, 400px, 768px, 1024px and 1440px. Avoid unintended horizontal scrolling except where it is an explicit pattern (for example a responsive table wrapper).</p>
+  </div>
+</div>

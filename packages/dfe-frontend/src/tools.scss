@@ -1,0 +1,45 @@
+@use "govuk-frontend/dist/govuk/helpers/colour" as *;
+
+/// Tabular numbers for stat cards and numeric tables.
+.dfe-f-u-tabular-numbers {
+  font-variant-numeric: tabular-nums;
+}
+
+/// Sticky column for side navigation (or other aside). Use on the `nav` or a wrapper;
+/// in CSS grid layouts pair with `align-self: start` so the box does not stretch.
+/// Optional: set `--dfe-f-sticky-top` (e.g. `5rem`) to clear a fixed header.
+.dfe-f-u-sticky {
+  --dfe-f-sticky-top: 0;
+  position: sticky;
+  top: var(--dfe-f-sticky-top);
+  align-self: start;
+  max-height: 100vh;
+  overflow-y: auto;
+}
+
+/// Optional helper when using **Material Symbols Sharp** from Google Fonts (see design system Styles › Icons).
+/// Load the font in your layout first; use ligature names inside the span (for example `edit`, `save`).
+/// Prefer Google’s `.material-symbols-sharp` class from their stylesheet, or this alias for departmental styling hooks.
+.dfe-f-material-symbol {
+  font-family: "Material Symbols Sharp", sans-serif;
+  font-weight: normal;
+  font-style: normal;
+  font-size: 1.5rem;
+  line-height: 1;
+  display: inline-block;
+  vertical-align: middle;
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+}
+
+.dfe-f-material-symbol--small {
+  font-size: 1.25rem;
+}
+
+/// Supporting / secondary text colour — GOV.UK palette `black` tint-25.
+.dfe-t-u-text-muted {
+  color: govuk-colour("black", $variant: "tint-25");
+}

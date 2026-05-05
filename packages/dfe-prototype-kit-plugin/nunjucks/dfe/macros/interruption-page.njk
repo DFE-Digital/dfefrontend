@@ -1,0 +1,19 @@
+{% macro dfeInterruptionPage(params) %}
+<div class="dfe-f-interruption">
+  <h1 class="govuk-heading-xl dfe-f-interruption__heading">{{ params.heading | e }}</h1>
+  {% if params.html %}
+  <div class="govuk-body">{{ params.html | safe }}</div>
+  {% elif params.text %}
+  <p class="govuk-body">{{ params.text | e }}</p>
+  {% endif %}
+  <div class="dfe-f-interruption__actions">
+    {% for action in params.actions %}
+      {% if action.href %}
+        <a class="{{ action.classes | default("govuk-button govuk-button--inverse") }}" href="{{ action.href | e }}">{{ action.text | e }}</a>
+      {% else %}
+        <button type="button" class="{{ action.classes | default("govuk-button govuk-button--inverse") }}" {% for attr, val in (action.attributes or {}) %} {{ attr }}="{{ val | e }}"{% endfor %}>{{ action.text | e }}</button>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+{% endmacro %}

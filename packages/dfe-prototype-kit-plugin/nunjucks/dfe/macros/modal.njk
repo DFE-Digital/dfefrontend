@@ -1,0 +1,49 @@
+{% macro dfeModal(params) %}
+{% set _variant = (params.variant | default("confirmation") | lower) %}
+{% set _ok = params.okText | default("OK") %}
+{% set _cancel = params.cancelText | default("Cancel") %}
+{% set _delete = params.deleteText | default("Delete") %}
+{% set _describedby = "" %}
+{% if params.text or params.html %}
+{% set _describedby = ' aria-describedby="' ~ (params.id | e) ~ '-description"' %}
+{% endif %}
+<dialog id="{{ params.id | e }}" class="dfe-f-modal govuk-!-margin-0" tabindex="-1" data-module="dfe-f-modal" aria-labelledby="{{ params.id | e }}-title" aria-modal="true"{{ _describedby | safe }} role="dialog">
+  <div class="dfe-f-modal__panel">
+    <header class="dfe-f-modal__header">
+      <h2 id="{{ params.id | e }}-title" class="govuk-heading-m dfe-f-modal__title">{{ params.title | e }}</h2>
+      <button type="button" class="dfe-f-modal__close" data-dfe-modal-close aria-label="Close">
+        <span class="dfe-f-modal__close-x" aria-hidden="true">×</span>
+      </button>
+    </header>
+    <div class="dfe-f-modal__body"{% if params.text or params.html %} id="{{ params.id | e }}-description"{% endif %}>
+      {% if params.html %}
+      <div class="govuk-body">{{ params.html | safe }}</div>
+      {% elif params.text %}
+      <p class="govuk-body">{{ params.text | e }}</p>
+      {% endif %}
+    </div>
+    {% if params.actions %}
+    <footer class="dfe-f-modal__footer">
+      {% for action in params.actions %}
+        {% if action.type == "submit" %}
+          <button type="submit" class="{{ action.classes | e }}" {% for attr, val in (action.attributes or {}) %} {{ attr }}="{{ val | e }}"{% endfor %}>{{ action.text | e }}</button>
+        {% else %}
+          <button type="button" class="{{ action.classes | e }}" {% for attr, val in (action.attributes or {}) %} {{ attr }}="{{ val | e }}"{% endfor %}>{{ action.text | e }}</button>
+        {% endif %}
+      {% endfor %}
+    </footer>
+    {% elif _variant == "information" %}
+    {% elif _variant == "delete" %}
+    <footer class="dfe-f-modal__footer">
+      <button type="button" class="govuk-button govuk-button--warning" data-dfe-modal-close>{{ _delete | e }}</button>
+      <button type="button" class="govuk-button govuk-button--secondary" data-dfe-modal-close>{{ _cancel | e }}</button>
+    </footer>
+    {% else %}
+    <footer class="dfe-f-modal__footer">
+      <button type="button" class="govuk-button govuk-button--secondary" data-dfe-modal-close>{{ _ok | e }}</button>
+      <button type="button" class="govuk-button govuk-button--secondary" data-dfe-modal-close>{{ _cancel | e }}</button>
+    </footer>
+    {% endif %}
+  </div>
+</dialog>
+{% endmacro %}

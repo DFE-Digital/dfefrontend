@@ -1,0 +1,239 @@
+@use 'govuk-frontend/dist/govuk/helpers/colour' as *;
+@use '../../settings' as *;
+@use '../../helpers/spacing' as *;
+
+// Inner surface — `dfe-f-card__content` kept as legacy alias (same as `dfe-f-card__inner`).
+%dfe-f-card-surface {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: dfe-spacing(4);
+}
+
+.dfe-f-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  border: 1px solid govuk-functional-colour(border);
+  background: govuk-colour('white');
+  transition: border-color 0.15s ease-out;
+
+  &:hover {
+    border-color: govuk-functional-colour(surface-border);
+  }
+
+  &:focus-within {
+    border-color: govuk-functional-colour(surface-border);
+  }
+}
+
+// Card grid — max 3 columns (4th+ wraps); equal column widths so 1–3 cards match a 3-slot layout.
+// Below breakpoint: single column; at breakpoint+: three equal tracks; card width capped in each cell.
+$_dfe-f-card-grid-break-three: 48rem; // ~768px — three columns when viewport fits the layout intent
+$_dfe-f-card-grid-card-max: 25rem; // 400px
+
+.dfe-f-card-grid {
+  display: grid;
+  gap: dfe-spacing(6); // 30px — aligns with GOV.UK spacing scale
+  grid-template-columns: minmax(0, 1fr);
+
+  @media (min-width: $_dfe-f-card-grid-break-three) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  > * {
+    min-width: 0;
+  }
+
+  > .dfe-f-card {
+    box-sizing: border-box;
+    width: min(100%, $_dfe-f-card-grid-card-max);
+    justify-self: center;
+    align-self: stretch;
+    height: 100%;
+    min-height: 100%;
+  }
+
+  // Stat cards: same max width, centring, gap, and equal row height as `dfe-f-card`.
+  > .dfe-f-stat-card {
+    box-sizing: border-box;
+    width: min(100%, $_dfe-f-card-grid-card-max);
+    justify-self: center;
+    align-self: stretch;
+    height: 100%;
+    min-height: 100%;
+  }
+}
+
+// Fill the column only when using equal-height grid rows (avoid `height: 100%` on standalone cards).
+.govuk-grid-row.dfe-f-grid-row--equal-height > [class*='govuk-grid-column'] > .dfe-f-card,
+.govuk-grid-row.dfe-f-grid-row--equal-height > [class*='govuk-grid-column'] > .dfe-f-stat-card {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 100%;
+}
+
+.dfe-f-card__inner,
+.dfe-f-card__content {
+  @extend %dfe-f-card-surface;
+}
+
+.dfe-f-card__media {
+  flex-shrink: 0;
+  border-bottom: 1px solid govuk-functional-colour(border);
+  overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.dfe-f-card__header {
+  flex-shrink: 0;
+}
+
+.dfe-f-card__heading {
+  margin-top: 0;
+  margin-bottom: dfe-spacing(2);
+  color: govuk-functional-colour(text);
+}
+
+.dfe-f-card__body,
+.dfe-f-card__description {
+  flex-shrink: 0;
+  margin-top: 0;
+  color: govuk-functional-colour(text);
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Prefer GOV.UK body rhythm when utilities are present; keep card copy at 16px / comfortable leading.
+.dfe-f-card__body.govuk-body,
+.dfe-f-card__description.govuk-body {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.dfe-f-card__body:not(.govuk-body),
+.dfe-f-card__description:not(.govuk-body) {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.dfe-f-card__body + .dfe-f-card__body,
+.dfe-f-card__description + .dfe-f-card__description,
+.dfe-f-card__body + .dfe-f-card__description,
+.dfe-f-card__description + .dfe-f-card__body {
+  margin-top: dfe-spacing(2);
+}
+
+.dfe-f-card__inner .dfe-f-card__body:first-of-type,
+.dfe-f-card__content .dfe-f-card__description:first-of-type {
+  margin-top: 0;
+}
+
+.dfe-f-card__meta {
+  flex-shrink: 0;
+  margin: dfe-spacing(3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dfe-f-card__meta-item {
+  margin-bottom: dfe-spacing(1);
+  font-size: 1rem;
+  line-height: 1.5;
+
+  .govuk-body {
+    font-size: inherit;
+    line-height: inherit;
+  }
+}
+
+.dfe-f-card__footer {
+  flex-shrink: 0;
+  margin-top: auto;
+  padding-top: dfe-spacing(3);
+  color: govuk-functional-colour(text);
+  font-size: 1rem;
+  line-height: 1.5;
+
+  p {
+    margin-top: 0;
+    margin-bottom: 0;
+    font-size: inherit;
+    line-height: inherit;
+  }
+}
+
+.dfe-f-card--compact .dfe-f-card__inner,
+.dfe-f-card--compact .dfe-f-card__content {
+  padding: dfe-spacing(3);
+}
+
+.dfe-f-card--action {
+  border-width: 2px;
+  border-color: $dfe-brand-blue;
+
+  &:hover,
+  &:focus-within {
+    border-color: govuk-functional-colour(surface-border);
+  }
+}
+
+@media (min-width: 40.0625rem) {
+  .dfe-f-card--horizontal {
+    flex-direction: row;
+    align-items: stretch;
+    gap: dfe-spacing(4);
+
+    .dfe-f-card__media {
+      flex: 0 0 33.333%;
+      max-width: 33.333%;
+      margin-bottom: 0;
+      border-bottom: 0;
+      border-right: 1px solid govuk-functional-colour(border);
+      align-self: stretch;
+      min-width: 0;
+
+      img {
+        height: 100%;
+        min-height: 10rem;
+        object-fit: cover;
+      }
+    }
+
+    .dfe-f-card__inner,
+    .dfe-f-card__content {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+  }
+}
+
+// Equal-height cards: flex row + columns as flex containers (GOV.UK grid uses floats by default).
+.govuk-grid-row.dfe-f-grid-row--equal-height {
+  display: flex;
+  flex-wrap: wrap;
+
+  &::before,
+  &::after {
+    display: none;
+  }
+
+  > [class*='govuk-grid-column'] {
+    float: none;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    flex-shrink: 0;
+    min-width: 0;
+  }
+}

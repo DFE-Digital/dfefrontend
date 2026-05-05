@@ -1,0 +1,17 @@
+node_modules
+dist
+artifacts
+.turbo
+*.log
+.DS_Store
+coverage
+.vite
+.pnpm-store
+bin
+obj
+*.user
+*.suo
+.prototype/*.sqlite
+.prototype/*.sqlite-journal
+apps/**/.cache
+spec

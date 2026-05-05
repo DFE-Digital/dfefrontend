@@ -1,0 +1,18 @@
+{% macro dfeSideNavigation(params) %}
+{% set _navClass = "dfe-f-side-navigation" %}
+{% if params.classes %}
+{% set _navClass = _navClass ~ " " ~ (params.classes | trim) %}
+{% endif %}
+<nav class="{{ _navClass }}" {% if params.ariaLabel %}aria-label="{{ params.ariaLabel | e }}"{% endif %} data-module="dfe-f-side-navigation"{% if params.trackScroll %} data-dfe-side-navigation-track-scroll{% endif %}>
+  {% if params.toggleLabel %}
+  <button type="button" class="dfe-f-side-navigation__toggle" aria-controls="{{ params.panelId | default('side-navigation') | e }}" aria-expanded="false">{{ params.toggleLabel | e }}</button>
+  {% endif %}
+  <ul class="dfe-f-side-navigation__list{% if params.nested %} dfe-f-side-navigation__list--nested{% endif %}" {% if params.panelId %}id="{{ params.panelId | e }}"{% endif %}{% if params.toggleLabel %} hidden{% endif %}>
+    {% for item in params.items %}
+    <li class="dfe-f-side-navigation__item{% if item.current or item.active %} dfe-f-side-navigation__item--current{% endif %}">
+      <a class="dfe-f-side-navigation__link govuk-link govuk-link--no-visited-state govuk-link--no-underline" href="{{ item.href | e }}">{{ item.text | e }}</a>
+    </li>
+    {% endfor %}
+  </ul>
+</nav>
+{% endmacro %}

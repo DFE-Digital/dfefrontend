@@ -1,0 +1,149 @@
+@use 'govuk-frontend/dist/govuk/helpers/colour' as *;
+@use 'govuk-frontend/dist/govuk/helpers/typography' as *;
+@use 'govuk-frontend/dist/govuk/helpers/media-queries' as govuk-mq;
+@use '../../helpers/spacing' as *;
+
+/// Disclosure toggle — summary-card–like header/content rhythm; surface colours for the panel.
+.dfe-f-toggle {
+  box-sizing: border-box;
+  // Matches GOV.UK `govuk-responsive-margin(3, "bottom")`: scale point 3 is 15px at all breakpoints.
+  margin-bottom: dfe-spacing(3);
+  border: 1px solid govuk-functional-colour('surface-border');
+  background-color: govuk-functional-colour('surface-background');
+}
+
+.dfe-f-toggle__title-wrapper {
+  padding: dfe-spacing(3);
+
+  @include govuk-mq.govuk-media-query($from: tablet) {
+    padding: dfe-spacing(3) dfe-spacing(4);
+  }
+
+  border-bottom: 1px solid transparent;
+}
+
+.dfe-f-toggle__heading {
+  margin: 0;
+  font-size: inherit;
+}
+
+/// Full-width control (GOV.UK accordion–style disclosure control).
+.dfe-f-toggle__button {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: dfe-spacing(2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: govuk-functional-colour('text');
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+
+  @include govuk-font-size($size: 19);
+  @include govuk-typography-weight-bold;
+
+  &:hover {
+    .dfe-f-toggle__title {
+      text-decoration: underline;
+      text-underline-offset: 0.1em;
+    }
+  }
+
+  &:focus-visible {
+    outline: 3px solid govuk-functional-colour('focus');
+    outline-offset: 0;
+  }
+}
+
+.dfe-f-toggle__icon {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  display: flex;
+  width: 1.5rem;
+  height: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+}
+
+.dfe-f-toggle__button[aria-expanded='false'] .dfe-f-toggle__icon::before {
+  content: '+';
+}
+
+.dfe-f-toggle__button[aria-expanded='true'] .dfe-f-toggle__icon::before {
+  content: '\2212'; // minus sign (distinct from hyphen)
+}
+
+.dfe-f-toggle__title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.dfe-f-toggle__content {
+  padding: dfe-spacing(3) dfe-spacing(3) dfe-spacing(4);
+
+  @include govuk-mq.govuk-media-query($from: tablet) {
+    padding: dfe-spacing(3) dfe-spacing(4) dfe-spacing(4);
+  }
+
+  border-top: 1px solid govuk-functional-colour('surface-border');
+  background-color: govuk-colour('white');
+}
+
+.dfe-f-toggle__body {
+  margin-bottom: 0;
+}
+
+// No trailing margin after the final block(s) of injected content
+.dfe-f-toggle__body *:last-child {
+  margin-bottom: 0;
+}
+
+.dfe-f-toggle__content[hidden] {
+  display: none !important;
+}
+
+.dfe-f-toggle-group {
+  margin-bottom: dfe-spacing(6);
+}
+
+.dfe-f-toggle-group__controls {
+  margin-bottom: dfe-spacing(3);
+}
+
+.dfe-f-toggle-group__action {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  color: govuk-functional-colour('link');
+  text-decoration: underline;
+  text-underline-offset: 0.1em;
+
+  &:hover {
+    color: govuk-functional-colour('link-hover');
+  }
+
+  &:focus-visible {
+    outline: 3px solid govuk-functional-colour('focus');
+    outline-offset: 0;
+  }
+}
+
+.dfe-f-toggle-group__separator {
+  margin: 0 dfe-spacing(1);
+  color: govuk-functional-colour('text');
+}
+
+.dfe-f-toggle-group__items > .dfe-f-toggle:last-child {
+  margin-bottom: 0;
+}

@@ -1,0 +1,20 @@
+@use 'settings' as *;
+
+/// Apply when `<body class="govuk-template__body use-dfe-brand">` (or on `html`).
+.use-dfe-brand {
+  font-family: var(--dfe-brand-font-family);
+}
+
+/* GOV.UK sets GDS Transport on each .govuk-* rule; inherit departmental stack from .use-dfe-brand */
+.use-dfe-brand [class*='govuk-'] {
+  font-family: inherit !important;
+}
+
+.use-dfe-brand .govuk-header {
+  background: var(--dfe-brand-header-background);
+}
+
+.use-dfe-brand .govuk-header__link:link,
+.use-dfe-brand .govuk-header__link:visited {
+  color: var(--dfe-brand-header-link-colour);
+}

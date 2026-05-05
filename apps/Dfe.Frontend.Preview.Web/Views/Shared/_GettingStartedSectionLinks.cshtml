@@ -1,0 +1,23 @@
+@{
+  var current = ViewData["GettingStartedPage"]?.ToString() ?? "";
+  var sectionLinks = new (string Key, string Href, string Label)[]
+  {
+    ("overview", "/getting-started", "Overview"),
+    ("prototype-kit", "/getting-started/prototype-kit", "GOV.UK Prototype Kit"),
+    ("compiled", "/getting-started/compiled-css-and-js", "Compiled CSS and JavaScript"),
+    ("aspnet", "/getting-started/aspnet-core", "ASP.NET Core web app")
+  };
+  var links = sectionLinks.Select(item => new DocsSideNavLink
+  {
+    Href = item.Href,
+    Text = item.Label,
+    Current = current == item.Key,
+  }).ToList();
+}
+@await Html.PartialAsync("_DocsSideNav", new DocsSideNavModel
+{
+  AriaLabel = "Getting started sections",
+  Heading = "In this section",
+  PanelId = "dfe-docs-getting-started-section-nav",
+  Links = links,
+})

@@ -1,0 +1,20 @@
+@{
+  var current = ViewData["PatternsPage"]?.ToString() ?? "";
+  var sectionLinks = new (string Key, string Href, string Label)[]
+  {
+    ("overview", "/patterns", "Overview")
+  };
+  var links = sectionLinks.Select(item => new DocsSideNavLink
+  {
+    Href = item.Href,
+    Text = item.Label,
+    Current = current == item.Key,
+  }).ToList();
+}
+@await Html.PartialAsync("_DocsSideNav", new DocsSideNavModel
+{
+  AriaLabel = "Patterns sections",
+  Heading = "In this section",
+  PanelId = "dfe-docs-patterns-section-nav",
+  Links = links,
+})

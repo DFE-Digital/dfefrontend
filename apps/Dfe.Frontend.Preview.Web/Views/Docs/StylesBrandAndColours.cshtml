@@ -1,0 +1,29 @@
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-one-quarter">
+    @await Html.PartialAsync("_StylesSectionLinks")
+  </div>
+  <div class="govuk-grid-column-three-quarters">
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Brand and colours</h1>
+
+    <h2 class="govuk-heading-m">DfE brand switch</h2>
+    <p class="govuk-body">
+      Apply departmental branding only when the service opts in. On <code class="govuk-body">&lt;body&gt;</code> add the class <strong>use-dfe-brand</strong> (alongside <code class="govuk-body">govuk-template__body</code> as appropriate):
+    </p>
+    <pre class="govuk-body" style="white-space:pre-wrap;background:#f3f2f1;padding:1rem;overflow:auto;"><code>&lt;body class="govuk-template__body use-dfe-brand"&gt;</code></pre>
+    <p class="govuk-body">When present, Inter is used as the typeface, DfE shell patterns apply, and DfE brand tokens are active — GOV.UK typography classes remain valid.</p>
+    <p class="govuk-body govuk-!-margin-top-4">
+      For headings, body copy and type scale, see <a class="govuk-link govuk-!-font-weight-bold" href="/styles/typography">Typography</a>.
+    </p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">DfE brand blue</h2>
+    <p class="govuk-body">The departmental brand colour is:</p>
+    <pre class="govuk-body" style="white-space:pre-wrap;background:#f3f2f1;padding:1rem;overflow:auto;"><code>$dfe-brand-blue: #1d70b8;</code></pre>
+    <p class="govuk-body"><strong>Use</strong> for the DfE header, approved masthead areas, and tested accents.</p>
+    <p class="govuk-body"><strong>Do not use</strong> for arbitrary callouts, decorative blocks, replacing GOV.UK link blue globally, status colours, or charts without approved palette guidance.</p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Relationship to GOV.UK</h2>
+    <p class="govuk-body govuk-!-margin-bottom-0">
+      Public-facing GOV.UK publishing pages should retain GOV.UK presentation — do not rebrand them as DfE. Internal or departmental application shells may use DfE branding where policy allows.
+    </p>
+  </div>
+</div>

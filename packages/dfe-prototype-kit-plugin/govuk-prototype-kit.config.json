@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "description": "DfE components, layouts and prototype admin routes for DfE-branded GOV.UK Prototype Kit projects.",
+    "urls": {
+      "documentation": "https://design.education.gov.uk"
+    }
+  },
+  "nunjucksPaths": ["/nunjucks"],
+  "nunjucksMacros": [
+    { "macroName": "dfeCard", "importFrom": "dfe/macros/card.njk" },
+    { "macroName": "dfeStatCard", "importFrom": "dfe/macros/stat-card.njk" },
+    { "macroName": "dfeTable", "importFrom": "dfe/macros/table.njk" },
+    { "macroName": "dfeHeader", "importFrom": "dfe/macros/header.njk" },
+    { "macroName": "dfeBadge", "importFrom": "dfe/macros/badge.njk" },
+    { "macroName": "dfeCountBadge", "importFrom": "dfe/macros/count-badge.njk" },
+    { "macroName": "dfeCopyButton", "importFrom": "dfe/macros/copy-button.njk" },
+    { "macroName": "dfeModal", "importFrom": "dfe/macros/modal.njk" },
+    { "macroName": "dfeSideNavigation", "importFrom": "dfe/macros/side-navigation.njk" },
+    { "macroName": "dfeSubNavigation", "importFrom": "dfe/macros/sub-navigation.njk" },
+    { "macroName": "dfeTimeline", "importFrom": "dfe/macros/timeline.njk" },
+    { "macroName": "dfeOrganisationSwitcher", "importFrom": "dfe/macros/organisation-switcher.njk" },
+    { "macroName": "dfeBackToTop", "importFrom": "dfe/macros/back-to-top.njk" },
+    { "macroName": "dfeInterruptionPage", "importFrom": "dfe/macros/interruption-page.njk" }
+  ],
+  "sass": ["/styles/dfe-prototype-kit.scss"],
+  "scripts": [{ "path": "/scripts/dfe-prototype-kit.js", "type": "module" }],
+  "templates": [
+    {
+      "path": "/templates/dfe-service-page.njk",
+      "name": "DfE service page",
+      "type": "nunjucks"
+    },
+    {
+      "path": "/templates/dfe-dashboard-page.njk",
+      "name": "DfE dashboard page",
+      "type": "nunjucks"
+    },
+    {
+      "path": "/templates/govuk-start-to-dfe.njk",
+      "name": "GOV.UK start page to DfE service",
+      "type": "nunjucks"
+    }
+  ]
+}

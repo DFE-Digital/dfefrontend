@@ -1,0 +1,51 @@
+{
+  "name": "@dfedigital/dfe-frontend",
+  "version": "3.0.3",
+  "description": "DfE Frontend extends GOV.UK Frontend with departmental components and brand mode.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": {
+      "types": "./src/index.mjs",
+      "import": "./src/index.mjs",
+      "default": "./src/index.mjs"
+    },
+    "./dfe.scss": "./src/dfe.scss",
+    "./settings.scss": "./src/settings.scss",
+    "./tools.scss": "./src/tools.scss",
+    "./components/*.scss": "./src/components/*/index.scss",
+    "./components/*/component.mjs": "./src/components/*/*.mjs",
+    "./dist/dfe.css": "./dist/dfe.css",
+    "./dist/dfe.min.css": "./dist/dfe.min.css",
+    "./dist/dfe-frontend.esm.min.js": "./dist/dfe-frontend.esm.min.js",
+    "./dist/dfe-frontend.iife.min.js": "./dist/dfe-frontend.iife.min.js",
+    "./dist/manifest.json": "./dist/manifest.json"
+  },
+  "files": [
+    "src",
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node ./scripts/build.mjs",
+    "prepublishOnly": "npm run build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "govuk-frontend": "^6.1.0"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.2",
+    "esbuild": "^0.24.2",
+    "jsdom": "^25.0.1",
+    "sass": "^1.81.0",
+    "vitest": "^2.1.9"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

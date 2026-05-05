@@ -1,0 +1,72 @@
+{% macro dfeTable(params) %}
+{% set captionId = params.captionId | default("dfe-table-caption") %}
+{% set responsiveMode = false %}
+{% if params.responsive === true or params.responsive === 'stacked' %}
+  {% set responsiveMode = 'stacked' %}
+{% elif params.responsive === 'scroll' %}
+  {% set responsiveMode = 'scroll' %}
+{% endif %}
+{% set condensed = params.condensed | default(false) %}
+
+<div class="dfe-f-table-wrapper{% if responsiveMode == 'stacked' %} dfe-f-table-wrapper--stacked{% endif %}" data-module="dfe-f-table">
+  {% if responsiveMode == 'scroll' %}
+  <p class="dfe-f-table-wrapper__hint govuk-body-s govuk-!-margin-bottom-2">This table scrolls horizontally on small screens.</p>
+  {% endif %}
+  {% if params.sortable %}
+  <div class="govuk-visually-hidden" aria-live="polite" data-dfe-table-sort-live></div>
+  {% endif %}
+  <table class="govuk-table{% if condensed %} govuk-table--small-text-until-tablet dfe-f-table--condensed{% endif %}">
+    {% if params.caption %}
+    <caption class="govuk-table__caption govuk-table__caption--m" id="{{ captionId }}">{{ params.caption | e }}</caption>
+    {% endif %}
+    {% if params.head %}
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        {% for cell in params.head %}
+        {% set hClass = 'govuk-table__header' %}
+        {% if cell.numeric %}{% set hClass = hClass ~ ' govuk-table__header--numeric' %}{% endif %}
+        <th scope="col" class="{{ hClass }}"{% if params.sortable and cell.sortable %} aria-sort="{{ cell.defaultSort | default('none') }}"{% endif %}>
+          {% if params.sortable and cell.sortable %}
+          <button type="button" class="dfe-f-table-sort-button">{{ cell.text | e }}</button>
+          {% else %}
+          {{ cell.text | e }}
+          {% endif %}
+        </th>
+        {% endfor %}
+      </tr>
+    </thead>
+    {% endif %}
+    <tbody class="govuk-table__body">
+      {% for row in params.rows %}
+      <tr class="govuk-table__row">
+        {% for cell in row %}
+        {% set colIndex = loop.index0 %}
+        {% set headCell = params.head[colIndex] if params.head and (params.head | length) > colIndex else null %}
+        {% set isHeader = params.firstCellIsHeader and loop.first %}
+        {% set useNumeric = cell.numeric if cell.numeric is defined else (headCell.numeric if headCell and headCell.numeric else false) %}
+        {% set labelText = headCell.text if headCell and headCell.text else '' %}
+        {% set baseClass = 'govuk-table__header' if isHeader else 'govuk-table__cell' %}
+        {% if useNumeric %}{% set baseClass = baseClass ~ (' govuk-table__header--numeric' if isHeader else ' govuk-table__cell--numeric') %}{% endif %}
+        <{% if isHeader %}th scope="row"{% else %}td{% endif %} class="{{ baseClass }}"{% if responsiveMode == 'stacked' and labelText %} data-label="{{ labelText | e }}"{% endif %}>
+          {% if cell.html %}{{ cell.html | safe }}{% else %}{{ cell.text | e }}{% endif %}
+        </{% if isHeader %}th{% else %}td{% endif %}>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if params.pagination %}
+  <nav class="dfe-f-pagination govuk-pagination" aria-label="Pagination">
+    <p class="dfe-f-pagination__summary govuk-body">{{ params.caption | default("Results") | e }}, page {{ params.pagination.currentPage }} of {{ params.pagination.totalPages }}</p>
+    <ul class="govuk-pagination__list">
+      {% if params.pagination.currentPage > 1 %}
+      <li class="govuk-pagination__item"><a class="govuk-link govuk-pagination__link" href="?page={{ params.pagination.currentPage - 1 }}">Previous</a></li>
+      {% endif %}
+      {% if params.pagination.currentPage < params.pagination.totalPages %}
+      <li class="govuk-pagination__item"><a class="govuk-link govuk-pagination__link" href="?page={{ params.pagination.currentPage + 1 }}">Next</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+  {% endif %}
+</div>
+{% endmacro %}

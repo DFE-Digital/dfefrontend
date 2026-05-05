@@ -1,0 +1,167 @@
+@* Frontend standards: plain language + explicit code examples. Use @@ in Razor for literal @ in &lt;code&gt; blocks. *@
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-one-quarter">
+    @await Html.PartialAsync("_ContributingSectionLinks")
+  </div>
+  <div class="govuk-grid-column-three-quarters">
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Frontend standards</h1>
+
+    <p class="govuk-body">
+      This page describes how we write code in the <a class="govuk-link" href="https://github.com/DFE-Digital/dfe-frontend">DfE Frontend</a> repository: names, files, packages, and what “good” looks like for accessibility. It is for anyone contributing code or reviewing pull requests. If something here disagrees with an agreed design exception, the exception should be written down in the repo (for example in <code class="govuk-body">spec/</code> or the pull request).
+    </p>
+
+    <h2 class="govuk-heading-l govuk-!-margin-top-8 govuk-!-margin-bottom-2">How DfE Frontend sits on top of GOV.UK</h2>
+    <p class="govuk-body">
+      DfE Frontend is an <strong>extra layer</strong> on <a class="govuk-link" href="https://frontend.design-system.service.gov.uk/">GOV.UK Frontend</a>. We add departmental components, styles, and scripts. We do <strong>not</strong> copy GOV.UK’s source into our own fork and change it in isolation — that makes upgrades unsafe.
+    </p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li><strong>Ship additions:</strong> new <code class="govuk-body">dfe-f-*</code> styles, macros, and JS modules alongside GOV.UK.</li>
+      <li><strong>Stay on a supported major:</strong> match the GOV.UK major version this repo targets (for example 6.1.x). When we raise that target, we document what consumers must change.</li>
+      <li><strong>Colours and spacing:</strong> use GOV.UK’s Sass helpers where possible instead of raw hex in new code — see examples below.</li>
+    </ul>
+
+    <h3 class="govuk-heading-s govuk-!-margin-top-6 govuk-!-margin-bottom-2">Example — using GOV.UK colour helpers in Sass</h3>
+    <p class="govuk-body govuk-!-margin-bottom-2">Technical: Sass can call GOV.UK’s palette when <code class="govuk-body">node_modules</code> is on the load path.</p>
+    <pre class="govuk-body govuk-!-margin-bottom-6" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>@@use "govuk-frontend/dist/govuk/helpers/colour" as *;
+
+.my-block {
+  background: govuk-colour("blue");
+  outline-color: govuk-functional-colour("focus");
+}</code></pre>
+
+    <h2 class="govuk-heading-l govuk-!-margin-top-8 govuk-!-margin-bottom-2">Naming CSS classes</h2>
+    <p class="govuk-body">
+      Every DfE class name starts with <code class="govuk-body">dfe-f-</code> so it does not collide with GOV.UK’s <code class="govuk-body">govuk-</code> classes. We follow a simple BEM pattern: <strong>block</strong> (the component), <strong>element</strong> (a part inside it), and <strong>modifier</strong> (a variant).
+    </p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li><strong>Block:</strong> <code class="govuk-body">dfe-f-card</code> — the card as a whole.</li>
+      <li><strong>Element:</strong> <code class="govuk-body">dfe-f-card__heading</code> — a piece of the block (two underscores).</li>
+      <li><strong>Modifier:</strong> <code class="govuk-body">dfe-f-card--compact</code> — a variant (two hyphes before the name).</li>
+    </ul>
+    <p class="govuk-body">Use lowercase words separated by hyphens. Avoid long chains such as <code class="govuk-body">.dfe-f-card .dfe-f-card__inner .dfe-f-card__inner-title</code> where a flatter structure will do.</p>
+
+    <h3 class="govuk-heading-s govuk-!-margin-top-6 govuk-!-margin-bottom-2">Example — HTML using block, element, and modifier</h3>
+    <pre class="govuk-body govuk-!-margin-bottom-6" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>&lt;article class="dfe-f-card dfe-f-card--compact"&gt;
+  &lt;div class="dfe-f-card__content"&gt;
+    &lt;h2 class="govuk-heading-m dfe-f-card__heading"&gt;Title&lt;/h2&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre>
+
+    <h3 class="govuk-heading-s govuk-!-margin-top-6 govuk-!-margin-bottom-2">Example — utility class</h3>
+    <p class="govuk-body govuk-!-margin-bottom-2">Small cross-cutting helpers use <code class="govuk-body">dfe-f-u-</code> plus a short name:</p>
+    <pre class="govuk-body govuk-!-margin-bottom-6" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>&lt;p class="govuk-body dfe-f-u-tabular-numbers"&gt;12,345&lt;/p&gt;</code></pre>
+
+    <h2 class="govuk-heading-l govuk-!-margin-top-8 govuk-!-margin-bottom-2">JavaScript</h2>
+    <p class="govuk-body">
+      <strong>Progressive enhancement:</strong> by default, pages should still work if JavaScript fails. If a feature truly needs JS, say so in the component docs.
+    </p>
+    <p class="govuk-body">
+      <strong>How we hook behaviour:</strong> interactive regions use the same idea as GOV.UK — a <code class="govuk-body">data-module</code> attribute whose value starts with <code class="govuk-body">dfe-f-</code>. The bundle’s initialiser finds those nodes and attaches behaviour.
+    </p>
+    <p class="govuk-body">
+      <strong>How we ship code:</strong> logic ships as ES modules from the package. The public entry exposes <code class="govuk-body">initAll</code> (and sometimes smaller init functions). Running <code class="govuk-body">initAll</code> twice must not break the page.
+    </p>
+
+    <h3 class="govuk-heading-s govuk-!-margin-top-6 govuk-!-margin-bottom-2">Example — markup that a script can attach to</h3>
+    <pre class="govuk-body govuk-!-margin-bottom-6" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>&lt;div class="dfe-f-example" data-module="dfe-f-example"&gt;
+  …
+&lt;/div&gt;</code></pre>
+
+    <h3 class="govuk-heading-s govuk-!-margin-top-6 govuk-!-margin-bottom-2">Example — loading the bundle in a page (browser)</h3>
+    <pre class="govuk-body govuk-!-margin-bottom-6" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>&lt;script type="module"&gt;
+  import { initAll } from '@@dfedigital/dfe-frontend';
+  initAll();
+&lt;/script&gt;</code></pre>
+    <p class="govuk-body govuk-!-margin-bottom-0">(Exact import path depends on how your app resolves the package — see <a class="govuk-link" href="/getting-started/compiled-css-and-js">Compiled CSS and JavaScript</a>.)</p>
+
+    <h2 class="govuk-heading-l govuk-!-margin-top-8 govuk-!-margin-bottom-2">Sass files and the build</h2>
+    <p class="govuk-body">
+      Component styles live under <code class="govuk-body">packages/dfe-frontend/src/components/&lt;name&gt;/</code>, usually in a file such as <code class="govuk-body">_index.scss</code>. The main entry <code class="govuk-body">dfe.scss</code> pulls those files in with Sass <code class="govuk-body">@@use</code> so consumers get one compiled CSS file.
+    </p>
+    <p class="govuk-body">
+      Your Sass compiler must include <code class="govuk-body">node_modules</code> on the load path so imports such as <code class="govuk-body">govuk-frontend/...</code> resolve. Prefer <code class="govuk-body">@@use</code> / <code class="govuk-body">@@forward</code> for new work instead of legacy <code class="govuk-body">@@import</code>.
+    </p>
+
+    <h3 class="govuk-heading-s govuk-!-margin-top-6 govuk-!-margin-bottom-2">Example — registering a component in the main Sass entry</h3>
+    <pre class="govuk-body govuk-!-margin-bottom-6" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>@@use 'components/card';
+@@use 'components/masthead';</code></pre>
+
+    <h3 class="govuk-heading-s govuk-!-margin-top-6 govuk-!-margin-bottom-2">Example — spacing helper inside a component</h3>
+    <p class="govuk-body govuk-!-margin-bottom-2">Technical: shared spacing uses the design token helper where the codebase exposes it:</p>
+    <pre class="govuk-body govuk-!-margin-bottom-6" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>@@use '../../helpers/spacing' as *;
+
+.dfe-f-card {
+  padding: dfe-spacing(4);
+}</code></pre>
+
+    <h2 class="govuk-heading-l govuk-!-margin-top-8 govuk-!-margin-bottom-2">npm packages and NuGet</h2>
+    <p class="govuk-body">
+      Published libraries use the <code class="govuk-body">@@dfedigital/</code> scope on npm. The ASP.NET library is <strong>DfEDigital.Frontend.AspNetCore</strong> on NuGet (assembly <strong>Dfe.Frontend.AspNetCore</strong> for code and tag helpers) and serves static files under <code class="govuk-body">/_content/DfEDigital.Frontend.AspNetCore/dfe/</code> when referenced from a web app.
+    </p>
+
+    <h3 class="govuk-heading-s govuk-!-margin-top-6 govuk-!-margin-bottom-2">Example — installing the core npm packages</h3>
+    <pre class="govuk-body govuk-!-margin-bottom-6" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>npm install @@dfedigital/dfe-frontend @@dfedigital/dfe-frontend-nunjucks --save</code></pre>
+
+    <h3 class="govuk-heading-s govuk-!-margin-top-6 govuk-!-margin-bottom-2">Example — packing the .NET library (from repo root)</h3>
+    <pre class="govuk-body govuk-!-margin-bottom-6" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>dotnet pack packages/dfe-frontend-aspnetcore/Dfe.Frontend.AspNetCore.csproj -c Release -o ./artifacts</code></pre>
+
+    <h2 class="govuk-heading-l govuk-!-margin-top-8 govuk-!-margin-bottom-2">Nunjucks macros</h2>
+    <p class="govuk-body">
+      Macros live in <code class="govuk-body">packages/dfe-frontend-nunjucks</code>. Each macro name is <strong>camelCase</strong> and starts with <code class="govuk-body">dfe</code>, for example <code class="govuk-body">dfeCard</code>. Parameters should match what we show in this documentation site so teams can copy examples safely.
+    </p>
+
+    <h3 class="govuk-heading-s govuk-!-margin-top-6 govuk-!-margin-bottom-2">Example — importing and calling a macro</h3>
+    <pre class="govuk-body govuk-!-margin-bottom-6" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>{% from "macros/card.njk" import dfeCard %}
+{{ dfeCard({
+  heading: "Services",
+  headingLevel: 2,
+  text: "Plan and manage delivery.",
+  href: "/services"
+}) }}</code></pre>
+
+    <h2 class="govuk-heading-l govuk-!-margin-top-8 govuk-!-margin-bottom-2">ASP.NET Core (Razor)</h2>
+    <p class="govuk-body">
+      Tag helpers use the same component names as HTML, in <strong>kebab-case</strong> attributes on the element. Add new tag helpers when the Nunjucks API is stable enough for parity.
+    </p>
+
+    <h3 class="govuk-heading-s govuk-!-margin-top-6 govuk-!-margin-bottom-2">Example — card tag helper</h3>
+    <pre class="govuk-body govuk-!-margin-bottom-6" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>&lt;dfe-card heading="Services"
+          heading-level="2"
+          href="/services"
+          text="Plan and manage delivery."&gt;&lt;/dfe-card&gt;</code></pre>
+
+    <h2 class="govuk-heading-l govuk-!-margin-top-8 govuk-!-margin-bottom-2">DfE brand mode on the page</h2>
+    <p class="govuk-body">
+      Departmental typography (Inter) and header styling apply when the page opts in by putting <code class="govuk-body">use-dfe-brand</code> on <code class="govuk-body">&lt;body&gt;</code> and loading fonts per our guidance. Components that must work in both “plain” GOV.UK services and DfE-branded services should not assume brand mode unless documented.
+    </p>
+
+    <h3 class="govuk-heading-s govuk-!-margin-top-6 govuk-!-margin-bottom-2">Example — body classes</h3>
+    <pre class="govuk-body govuk-!-margin-bottom-6" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>&lt;body class="govuk-template__body govuk-body use-dfe-brand"&gt;</code></pre>
+
+    <h2 class="govuk-heading-l govuk-!-margin-top-8 govuk-!-margin-bottom-2">Specification and version numbers</h2>
+    <p class="govuk-body">
+      Product intent and delivery breakdown live in markdown under <code class="govuk-body">spec/</code> (from <code class="govuk-body">spec/01-design-specification.md</code> through <code class="govuk-body">spec/06-implementation-backlog.md</code>). Larger changes should tie back to a GitHub issue with clear acceptance criteria.
+    </p>
+    <p class="govuk-body">
+      Package versions follow <strong>semantic versioning</strong>. If a release changes public markup or parameters in a breaking way, say so in release notes so teams can upgrade deliberately.
+    </p>
+
+    <h2 class="govuk-heading-l govuk-!-margin-top-8 govuk-!-margin-bottom-2">Accessibility and testing</h2>
+    <p class="govuk-body">
+      Work shipped here should meet <strong>WCAG 2.2</strong> at the level we target for services: enough contrast for text and focus, correct roles and names for controls, and keyboard access for interactive UI.
+    </p>
+    <p class="govuk-body">
+      The repo runs automated checks (including axe on macro HTML) where configured. You should still manually tab through new interactions and spot-check with a screen reader when behaviour changes.
+    </p>
+    <p class="govuk-body">
+      If something cannot work without JavaScript, state that clearly on the component page so teams do not assume a no-JS path exists.
+    </p>
+    <p class="govuk-body govuk-!-margin-bottom-0">
+      For a single list that covers process, linting, accessibility, tests, documentation updates, and PR hygiene — alongside these standards — follow the <a class="govuk-link" href="/contributing/process#contributor-checklist">Contributor checklist</a> on <a class="govuk-link" href="/contributing/process">Contribution process</a>.
+    </p>
+
+    <p class="govuk-body govuk-!-margin-top-8 govuk-!-margin-bottom-2">
+      <strong>See also:</strong> clone, build, tests, accessibility expectations, and repository workflow are in <a class="govuk-link" href="/documentation">Technical documentation</a> (sections <a class="govuk-link" href="/documentation#working-in-the-repository">Working in the repository</a>, <a class="govuk-link" href="/documentation#accessibility">Accessibility</a>, <a class="govuk-link" href="/documentation#tests">Tests</a>). Backlog priorities are on <a class="govuk-link" href="/contributing/priorities">Priorities</a>; governance for new ideas is on <a class="govuk-link" href="/contributing/process">Contribution process</a>. For installing packages in a service, use <a class="govuk-link" href="/getting-started">Getting started</a>.
+    </p>
+  </div>
+</div>

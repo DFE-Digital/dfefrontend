@@ -1,0 +1,35 @@
+{
+  "name": "dfe-frontend-platform",
+  "private": true,
+  "packageManager": "npm@11.3.0",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "test:e2e": "playwright test",
+    "test:dotnet": "dotnet test tests/Dfe.Frontend.AspNetCore.Tests/Dfe.Frontend.AspNetCore.Tests.csproj --verbosity minimal",
+    "test:all": "npm run test && npm run test:e2e && npm run test:dotnet",
+    "lint": "eslint .",
+    "format": "prettier --write \"**/*.{js,mjs,cjs,json,md,yml,yaml}\"",
+    "sass:dfe": "sass --load-path=node_modules packages/dfe-frontend/src/dfe.scss packages/dfe-frontend/dist/dfe.css --no-source-map",
+    "build:dfe": "npm run build -w @dfedigital/dfe-frontend",
+    "preview": "npm run build -w @dfedigital/dfe-frontend && dotnet run --project apps/Dfe.Frontend.Preview.Web/Dfe.Frontend.Preview.Web.csproj --launch-profile Dfe.Frontend.Preview.Web",
+    "preview:watch": "dotnet watch --project apps/Dfe.Frontend.Preview.Web/Dfe.Frontend.Preview.Web.csproj --launch-profile Dfe.Frontend.Preview.Web",
+    "sync:preview-content": "rsync -a --delete ../dfe-design-system/src/DfE.FrontendDocs.Web/Content/ apps/Dfe.Frontend.Preview.Web/Content/"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.1",
+    "@eslint/js": "^9.15.0",
+    "@playwright/test": "^1.49.1",
+    "eslint": "^9.15.0",
+    "globals": "^15.12.0",
+    "prettier": "^3.4.1",
+    "sass": "^1.81.0",
+    "turbo": "^2.3.3"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "profiles": {
+    "Dfe.Frontend.Preview.Web": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": true,
+      "applicationUrl": "http://localhost:5290",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5290"
+      }
+    }
+  }
+}

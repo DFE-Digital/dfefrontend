@@ -1,0 +1,24 @@
+@model Dfe.Frontend.Preview.Web.Models.ComponentExamplePreviewModel
+@{
+  Layout = "_PreviewLayout";
+  var mastheadPreview = string.Equals(Model.ComponentSlug, "masthead", StringComparison.OrdinalIgnoreCase);
+}
+@if (mastheadPreview)
+{
+  @* Full-bleed masthead only. Empty-tab previews looked like a floating grey slab — omit page-variant surface background/border here (product blue unchanged). *@
+  <style>
+    .dfe-docs-masthead-example-preview .dfe-f-masthead--page {
+      background-color: transparent;
+      border-bottom: none;
+    }
+  </style>
+  <div class="dfe-docs-masthead-example-preview">
+    @Html.Raw(Model.PreviewHtml)
+  </div>
+}
+else
+{
+  <div class="dfe-f-app-container dfe-f-app-container--wide govuk-width-container govuk-!-padding-top-6 govuk-!-padding-bottom-6">
+    @Html.Raw(Model.PreviewHtml)
+  </div>
+}

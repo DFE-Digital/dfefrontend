@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Dfe.Frontend.AspNetCore</RootNamespace>
+    <!-- Assembly / DLL name (physical); HTTP path uses PackageId → /_content/DfEDigital.Frontend.AspNetCore/ -->
+    <AssemblyName>Dfe.Frontend.AspNetCore</AssemblyName>
+    <!-- NuGet.org reserves `Dfe.*`; publish under our chosen prefix. -->
+    <PackageId>DfEDigital.Frontend.AspNetCore</PackageId>
+    <Version>3.0.3</Version>
+    <Description>Razor Class Library for DfE Frontend components (extends GOV.UK).</Description>
+    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <!-- Static assets → wwwroot/dfe → served at /_content/DfEDigital.Frontend.AspNetCore/dfe/* -->
+  <Target Name="CopyDfeFrontendStaticAssets" BeforeTargets="BeforeBuild;ResolveStaticWebAssetsInputs" Condition="'$(SkipDfeFrontendAssetCopy)' != 'true'">
+    <PropertyGroup>
+      <_DfeDist>$(MSBuildThisFileDirectory)..\dfe-frontend\dist</_DfeDist>
+      <_WwwDfe>$(MSBuildThisFileDirectory)wwwroot\dfe</_WwwDfe>
+    </PropertyGroup>
+    <MakeDir Directories="$(_WwwDfe)" Condition="Exists('$(_DfeDist)\dfe.min.css')" />
+    <Copy SourceFiles="$(_DfeDist)\dfe.min.css" DestinationFiles="$(_WwwDfe)\dfe.min.css" SkipUnchangedFiles="true" Condition="Exists('$(_DfeDist)\dfe.min.css')" />
+    <Copy SourceFiles="$(_DfeDist)\dfe.css" DestinationFiles="$(_WwwDfe)\dfe.css" SkipUnchangedFiles="true" Condition="Exists('$(_DfeDist)\dfe.css')" />
+    <Copy SourceFiles="$(_DfeDist)\dfe-frontend.esm.min.js" DestinationFiles="$(_WwwDfe)\dfe-frontend.esm.min.js" SkipUnchangedFiles="true" Condition="Exists('$(_DfeDist)\dfe-frontend.esm.min.js')" />
+    <Copy SourceFiles="$(_DfeDist)\dfe-frontend.iife.min.js" DestinationFiles="$(_WwwDfe)\dfe-frontend.iife.min.js" SkipUnchangedFiles="true" Condition="Exists('$(_DfeDist)\dfe-frontend.iife.min.js')" />
+    <Copy SourceFiles="$(_DfeDist)\manifest.json" DestinationFiles="$(_WwwDfe)\manifest.json" SkipUnchangedFiles="true" Condition="Exists('$(_DfeDist)\manifest.json')" />
+    <Copy SourceFiles="$(_DfeDist)\dfe-logo-white.png" DestinationFiles="$(_WwwDfe)\dfe-logo-white.png" SkipUnchangedFiles="true" Condition="Exists('$(_DfeDist)\dfe-logo-white.png')" />
+    <Copy SourceFiles="$(_DfeDist)\dfe-logo-black.png" DestinationFiles="$(_WwwDfe)\dfe-logo-black.png" SkipUnchangedFiles="true" Condition="Exists('$(_DfeDist)\dfe-logo-black.png')" />
+    <Warning Text="dfe-frontend dist missing at $(_DfeDist). Run: npm run build --workspace=@dfedigital/dfe-frontend" Condition="!Exists('$(_DfeDist)\dfe.min.css')" />
+  </Target>
+</Project>

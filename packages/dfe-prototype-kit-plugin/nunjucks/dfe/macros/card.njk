@@ -1,0 +1,50 @@
+{% macro dfeCard(params) %}
+{% set headingLevel = params.headingLevel | default(2) %}
+{% set variant = params.variant | default("") %}
+{% set mediaModifier = "" %}
+{% if params.image and params.image.src %}
+{% set mediaModifier = "dfe-f-card--media" %}
+{% endif %}
+{% set classes = ("dfe-f-card " ~ mediaModifier ~ " " ~ (params.classes or "") ~ " " ~ variant) | trim %}
+<article class="{{ classes }}" {%- for attr, val in (params.attributes or {}) %} {{ attr }}="{{ val | e }}"{% endfor %}>
+  {% if params.image and params.image.src %}
+  <div class="dfe-f-card__media">
+    <img src="{{ params.image.src | e }}" alt="{{ params.image.alt | default("") | e }}" decoding="async" {% if params.image.loading %}loading="{{ params.image.loading | e }}"{% endif %} />
+  </div>
+  {% endif %}
+  <div class="dfe-f-card__inner">
+    <header class="dfe-f-card__header">
+      <h{{ headingLevel }} class="govuk-heading-m dfe-f-card__heading">
+        {% if params.href %}
+        <a class="govuk-link dfe-f-card__link" href="{{ params.href | e }}">{{ params.heading | e }}{% if params.visuallyHiddenText %}<span class="govuk-visually-hidden"> {{ params.visuallyHiddenText | e }}</span>{% endif %}</a>
+        {% else %}
+        {{ params.heading | e }}
+        {% endif %}
+      </h{{ headingLevel }}>
+    </header>
+    {% if params.html %}
+    <div class="dfe-f-card__body govuk-body">{{ params.html | safe }}</div>
+    {% elif params.text %}
+    <p class="dfe-f-card__body govuk-body">{{ params.text | e }}</p>
+    {% endif %}
+    {% if params.meta and params.meta.length %}
+    <dl class="dfe-f-card__meta">
+      {% for row in params.meta %}
+      <div class="dfe-f-card__meta-item"><dt class="govuk-visually-hidden">{{ row.key | e }}</dt><dd class="govuk-body govuk-!-margin-0">{{ row.value | e }}</dd></div>
+      {% endfor %}
+    </dl>
+    {% endif %}
+    {% if params.footer %}
+    <footer class="dfe-f-card__footer">
+      {% if params.footer.href and params.footer.text %}
+      <a class="govuk-link" href="{{ params.footer.href | e }}">{{ params.footer.text | e }}</a>
+      {% elif params.footer.html %}
+      {{ params.footer.html | safe }}
+      {% elif params.footer.text %}
+      <p class="dfe-f-card__footer-text">{{ params.footer.text | e }}</p>
+      {% endif %}
+    </footer>
+    {% endif %}
+  </div>
+</article>
+{% endmacro %}

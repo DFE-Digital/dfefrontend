@@ -1,0 +1,63 @@
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment PreviewEnvironment
+@{
+  var title = ViewData["Title"] as string ?? "Example preview";
+}
+<!DOCTYPE html>
+<html lang="en" class="govuk-template govuk-template--rebranded">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="~/images/favicon.ico" type="image/x-icon" asp-append-version="true" />
+  <title>@title</title>
+  <link rel="preconnect" href="https://rsms.me/" />
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/govuk-frontend@6.1.0/dist/govuk/govuk-frontend.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="~/_content/DfEDigital.Frontend.AspNetCore/dfe/dfe.min.css" asp-append-version="true" />
+  <style>
+    .use-dfe-brand {
+      font-family: Inter, sans-serif;
+      font-feature-settings: 'liga' 1, 'calt' 1;
+    }
+    @@supports (font-variation-settings: normal) {
+      .use-dfe-brand {
+        font-family: InterVariable, sans-serif;
+      }
+    }
+    .dfe-f-preview-banner {
+      box-sizing: border-box;
+      width: 100%;
+      margin: 0;
+      padding: 0.5rem 0;
+      background: #d4351c;
+      color: #ffffff;
+    }
+    .dfe-f-preview-banner__text {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.5;
+      font-weight: 700;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body class="govuk-template__body govuk-body use-dfe-brand">
+  <script>document.body.className += ' js-enabled'</script>
+  @if (PreviewEnvironment.IsDevelopment())
+  {
+    <div class="dfe-f-preview-banner" role="status" aria-label="Local preview environment">
+      <div class="dfe-f-app-container dfe-f-app-container--wide govuk-width-container">
+        <p class="dfe-f-preview-banner__text">Local preview using Dfe.Frontend.AspNetCore</p>
+      </div>
+    </div>
+  }
+  @RenderBody()
+  <script defer src="https://cdn.jsdelivr.net/npm/govuk-frontend@6.1.0/dist/govuk/all.bundle.min.js" crossorigin="anonymous"></script>
+  <script defer src="~/_content/DfEDigital.Frontend.AspNetCore/dfe/dfe-frontend.iife.min.js" asp-append-version="true"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      if (window.GOVUKFrontend?.initAll) window.GOVUKFrontend.initAll();
+      if (window.DfeFrontend?.initAll) window.DfeFrontend.initAll();
+    });
+  </script>
+</body>
+</html>

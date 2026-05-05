@@ -1,0 +1,160 @@
+@use 'govuk-frontend/dist/govuk/helpers/colour' as *;
+@use 'govuk-frontend/dist/govuk/helpers/media-queries' as govuk-mq;
+@use '../../helpers/spacing' as *;
+
+.dfe-f-table-wrapper {
+  overflow-x: auto;
+  margin-bottom: dfe-spacing(4);
+}
+
+.dfe-f-table-wrapper__hint {
+  margin-bottom: dfe-spacing(2);
+  font-size: 1rem;
+}
+
+/// Reduced vertical rhythm — complements `govuk-table--small-text-until-tablet` when used together.
+.govuk-table.dfe-f-table--condensed {
+  .govuk-table__header,
+  .govuk-table__cell {
+    padding-top: dfe-spacing(1);
+    padding-bottom: dfe-spacing(1);
+    padding-right: dfe-spacing(2);
+  }
+}
+
+/// Stacked “responsive” layout below tablet — requires `data-label` on body cells (see Nunjucks macro).
+.dfe-f-table-wrapper--stacked {
+  @include govuk-mq.govuk-media-query($until: tablet) {
+    .govuk-table__head {
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      height: 1px;
+      overflow: hidden;
+      position: absolute;
+      white-space: nowrap;
+      width: 1px;
+    }
+
+    .govuk-table__body .govuk-table__row {
+      display: block;
+      margin-bottom: dfe-spacing(4);
+      padding-bottom: dfe-spacing(3);
+      border-bottom: 2px solid govuk-functional-colour(border);
+    }
+
+    .govuk-table__body .govuk-table__row:last-child {
+      margin-bottom: 0;
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .govuk-table__body .govuk-table__cell[data-label],
+    .govuk-table__body .govuk-table__header[data-label] {
+      box-sizing: border-box;
+      display: block;
+      width: 100%;
+      padding-left: 50%;
+      padding-right: 0;
+      position: relative;
+      text-align: right;
+      border-bottom: 1px solid govuk-functional-colour(border);
+      min-height: 2.5rem;
+    }
+
+    .govuk-table__body .govuk-table__cell[data-label]:last-child,
+    .govuk-table__body .govuk-table__header[data-label]:last-child {
+      border-bottom: 0;
+    }
+
+    .govuk-table__body .govuk-table__cell[data-label]::before,
+    .govuk-table__body .govuk-table__header[data-label]::before {
+      box-sizing: border-box;
+      content: attr(data-label);
+      display: block;
+      font-weight: 700;
+      left: 0;
+      padding-right: dfe-spacing(2);
+      position: absolute;
+      text-align: left;
+      top: dfe-spacing(2);
+      width: calc(50% - #{dfe-spacing(2)});
+    }
+
+    .govuk-table__body .govuk-table__cell--numeric[data-label]::before,
+    .govuk-table__body .govuk-table__header--numeric[data-label]::before {
+      text-align: left;
+    }
+  }
+}
+
+/// Icons for sort state (mask so `currentColor` tracks link / hover).
+$dfe-table-sort-icon-neutral: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 20'%3E%3Cpath fill='%23fff' d='M6 2L11 8H1zM6 18l5-6H1z'/%3E%3C/svg%3E");
+$dfe-table-sort-icon-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath fill='%23fff' d='M6 1L11 9H1z'/%3E%3C/svg%3E");
+$dfe-table-sort-icon-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath fill='%23fff' d='M6 9L11 1H1z'/%3E%3C/svg%3E");
+
+.dfe-f-table-sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: dfe-spacing(1);
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: govuk-functional-colour('link');
+  text-decoration: underline;
+  text-underline-offset: 0.1em;
+  padding: 0;
+
+  &:hover {
+    color: govuk-functional-colour('link-hover');
+  }
+
+  &:focus-visible {
+    outline: 3px solid govuk-functional-colour('focus');
+    outline-offset: 0;
+  }
+}
+
+.govuk-table__header[aria-sort] .dfe-f-table-sort-button::after {
+  content: '';
+  flex-shrink: 0;
+  display: inline-block;
+  background-color: currentColor;
+  opacity: 0.92;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  text-decoration: none;
+}
+
+.govuk-table__header[aria-sort='none'] .dfe-f-table-sort-button::after {
+  width: 0.65rem;
+  height: 1.05rem;
+  mask-image: $dfe-table-sort-icon-neutral;
+  -webkit-mask-image: $dfe-table-sort-icon-neutral;
+}
+
+.govuk-table__header[aria-sort='ascending'] .dfe-f-table-sort-button::after {
+  width: 0.65rem;
+  height: 0.45rem;
+  mask-image: $dfe-table-sort-icon-up;
+  -webkit-mask-image: $dfe-table-sort-icon-up;
+}
+
+.govuk-table__header[aria-sort='descending'] .dfe-f-table-sort-button::after {
+  width: 0.65rem;
+  height: 0.45rem;
+  mask-image: $dfe-table-sort-icon-down;
+  -webkit-mask-image: $dfe-table-sort-icon-down;
+}
+
+.dfe-f-pagination {
+  margin-top: dfe-spacing(4);
+}
+
+.dfe-f-pagination__summary {
+  margin-bottom: dfe-spacing(2);
+}

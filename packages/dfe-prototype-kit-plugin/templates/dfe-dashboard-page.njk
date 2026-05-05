@@ -1,0 +1,36 @@
+{% extends "layouts/main.html" %}
+
+{% set bodyClasses = "govuk-template__body use-dfe-brand" %}
+
+{% block pageTitle %}Dashboard — {{ serviceName | default("Example") }}{% endblock %}
+
+{% block header %}
+{{ dfeHeader({
+  serviceName: serviceName | default("Internal dashboard"),
+  serviceUrl: serviceUrl | default("/"),
+  navigation: navigation | default([]),
+  logoSrc: "/extension-assets/@dfedigital/dfe-frontend/dist/dfe-logo-white.png"
+}) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-one-third">
+    {{ dfeSideNavigation({
+      label: "Section navigation",
+      items: sideNav | default([
+        { text: "Overview", href: "#", active: true },
+        { text: "Reports", href: "#" }
+      ])
+    }) }}
+  </div>
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">{{ heading | default("Dashboard") }}</h1>
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-one-half">
+        {{ dfeStatCard({ label: "Example metric", value: "12" }) }}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

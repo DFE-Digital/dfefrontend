@@ -1,0 +1,27 @@
+/// Full DfE stylesheet: GOV.UK base + DfE components + brand helpers.
+/// Consumers must compile with a Sass load path that includes `node_modules`.
+///
+/// @example scss
+///   @use "govuk-frontend/dist/govuk/index" as govuk;
+///   @use "@dfedigital/dfe-frontend/dfe.scss" as dfe;
+
+@forward 'settings';
+@forward 'tools';
+@forward 'brand';
+
+@use 'components/card';
+@use 'components/stat-card';
+@use 'components/table';
+@use 'components/header';
+@use 'components/badge';
+@use 'components/copy-button';
+@use 'components/modal';
+@use 'components/side-navigation';
+@use 'components/sub-navigation';
+@use 'components/timeline';
+@use 'components/organisation-switcher';
+@use 'components/back-to-top';
+@use 'components/interruption-page';
+@use 'components/masthead';
+@use 'components/app-container';
+@use 'components/toggle';

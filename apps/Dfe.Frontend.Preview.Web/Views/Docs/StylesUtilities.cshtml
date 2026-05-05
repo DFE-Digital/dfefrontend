@@ -1,0 +1,31 @@
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-one-quarter">
+    @await Html.PartialAsync("_StylesSectionLinks")
+  </div>
+  <div class="govuk-grid-column-three-quarters">
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Utilities</h1>
+    <p class="govuk-body">
+      DfE Frontend ships a small set of utility classes in <code class="govuk-body">tools.scss</code> (included when you compile <code class="govuk-body">dfe.scss</code>). Use them alongside GOV.UK utility classes where they add departmental behaviour.
+    </p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Tabular numbers</h2>
+    <p class="govuk-body"><code class="govuk-body">dfe-f-u-tabular-numbers</code> sets <code class="govuk-body">font-variant-numeric: tabular-nums</code> so digits align in stat cards, KPIs and numeric tables. Used by the <a class="govuk-link" href="/components/stat-card">Stat card</a> value by default.</p>
+    <pre class="govuk-body govuk-!-margin-bottom-0" style="white-space:pre-wrap;background:#f3f2f1;padding:1rem;overflow:auto;"><code>&lt;p class="dfe-f-stat-card__value dfe-f-u-tabular-numbers govuk-body"&gt;1,234&lt;/p&gt;</code></pre>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Sticky aside</h2>
+    <p class="govuk-body"><code class="govuk-body">dfe-f-u-sticky</code> is for a column that should stay visible while the main content scrolls — for example <a class="govuk-link" href="/components/side-navigation">Side navigation</a> in a two-column layout.</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li><code class="govuk-body">position: sticky</code> with <code class="govuk-body">top</code> from a custom property.</li>
+      <li><code class="govuk-body">align-self: start</code> so the box does not stretch in CSS grid.</li>
+      <li><code class="govuk-body">max-height: 100vh</code> and <code class="govuk-body">overflow-y: auto</code> if the nav list is taller than the viewport.</li>
+    </ul>
+    <p class="govuk-body">Set <strong><code class="govuk-body">--dfe-f-sticky-top</code></strong> when a fixed header or service bar would cover the top of the sticky column (values in rem or px, for example <code class="govuk-body">5rem</code>).</p>
+    <pre class="govuk-body govuk-!-margin-bottom-0" style="white-space:pre-wrap;background:#f3f2f1;padding:1rem;overflow:auto;"><code>&lt;nav class="dfe-f-side-navigation dfe-f-u-sticky" style="--dfe-f-sticky-top: 5rem" aria-label="Section"&gt;
+  …
+&lt;/nav&gt;</code></pre>
+    <p class="govuk-body govuk-!-margin-top-4 govuk-!-margin-bottom-0">Apply the class to the <code class="govuk-body">nav</code> or a wrapping element. Test with keyboard focus and zoom so content is not trapped under sticky chrome.</p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Icons</h2>
+    <p class="govuk-body govuk-!-margin-bottom-0">Material Symbols Sharp and when it is appropriate to use icons are documented under <a class="govuk-link" href="/styles/icons">Styles — Icons</a>.</p>
+  </div>
+</div>

@@ -1,0 +1,97 @@
+@use "govuk-frontend/dist/govuk/helpers/colour" as *;
+@use "../../helpers/spacing" as *;
+
+/// Outlined text badge (GOV.UK brand palette `primary`; grey uses `black` / `tint-50`).
+.dfe-f-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border: 2px solid var(--govuk-brand-colour, #1d70b8);
+  border-radius: 0;
+  color: var(--govuk-brand-colour, #1d70b8);
+  background-color: transparent;
+  font-family: "GDS Transport", arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  text-transform: uppercase;
+  vertical-align: middle;
+  white-space: nowrap;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/// Compact badge — 14px body-small equivalent (`govuk-body-s` uses 19px on desktop; this is smaller).
+.dfe-f-badge--small {
+  padding: 2px 6px;
+  font-size: 0.875rem;
+}
+
+.dfe-f-badge--blue {
+  border-color: govuk-colour("blue");
+  color: govuk-colour("blue");
+}
+
+.dfe-f-badge--green {
+  border-color: govuk-colour("green");
+  color: govuk-colour("green");
+}
+
+.dfe-f-badge--teal {
+  border-color: govuk-colour("teal");
+  color: govuk-colour("teal");
+}
+
+.dfe-f-badge--purple {
+  border-color: govuk-colour("purple");
+  color: govuk-colour("purple");
+}
+
+.dfe-f-badge--magenta {
+  border-color: govuk-colour("magenta");
+  color: govuk-colour("magenta");
+}
+
+.dfe-f-badge--red {
+  border-color: govuk-colour("red");
+  color: govuk-colour("red");
+}
+
+.dfe-f-badge--orange {
+  border-color: govuk-colour("orange");
+  color: govuk-colour("orange");
+}
+
+.dfe-f-badge--brown {
+  border-color: govuk-colour("brown");
+  color: govuk-colour("brown");
+}
+
+.dfe-f-badge--black {
+  border-color: govuk-colour("black");
+  color: govuk-colour("black");
+}
+
+.dfe-f-badge--grey {
+  border-color: govuk-colour("black", "tint-50");
+  color: govuk-colour("black", "tint-50");
+}
+
+.dfe-f-count-badge {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  min-height: 1.25rem;
+  padding: 0 dfe-spacing(1);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  background: #d4351c;
+  color: #ffffff;
+}

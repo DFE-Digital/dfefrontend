@@ -1,0 +1,125 @@
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-one-quarter">
+    @await Html.PartialAsync("_GettingStartedSectionLinks")
+    @{
+      var onPageLinks = new[]
+      {
+        new DocsSideNavLink { Href = "#overview", Text = "Overview" },
+        new DocsSideNavLink { Href = "#prerequisites", Text = "Prerequisites" },
+        new DocsSideNavLink { Href = "#install-nuget", Text = "Install the package" },
+        new DocsSideNavLink { Href = "#mvc-tag-helpers", Text = "MVC and tag helpers" },
+        new DocsSideNavLink { Href = "#static-files", Text = "Static files" },
+        new DocsSideNavLink { Href = "#layout", Text = "Layout" },
+        new DocsSideNavLink { Href = "#fonts", Text = "Fonts" },
+        new DocsSideNavLink { Href = "#verify", Text = "Run and verify" },
+      };
+    }
+    @await Html.PartialAsync("_DocsSideNav", new DocsSideNavModel
+    {
+      AriaLabel = "On this page",
+      Heading = "On this page",
+      PanelId = "dfe-docs-gs-aspnet-onpage",
+      Links = onPageLinks,
+    })
+  </div>
+  <div class="govuk-grid-column-three-quarters">
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">ASP.NET Core web app</h1>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-0" id="overview">Overview</h2>
+    <p class="govuk-body">
+      For MVC or Razor Pages, install
+      <a class="govuk-link" href="https://www.nuget.org/packages/DfEDigital.Frontend.AspNetCore" rel="noopener noreferrer">DfEDigital.Frontend.AspNetCore</a>.
+      It ships the Razor Class Library with built CSS, JavaScript, and logos. Keep the same major version as <code class="govuk-body">@@dfedigital/dfe-frontend</code> on npm (for example 3.x together) so styles and tag helpers match.
+    </p>
+    <p class="govuk-body">
+      The NuGet package ID is <code class="govuk-body">DfEDigital.Frontend.AspNetCore</code>. Static files are served under <code class="govuk-body">/_content/DfEDigital.Frontend.AspNetCore/</code>. The assembly for C# and <code>@@addTagHelper</code> is <code class="govuk-body">Dfe.Frontend.AspNetCore</code>.
+    </p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8" id="prerequisites">Prerequisites</h2>
+    <p class="govuk-body">
+      Use a .NET SDK compatible with your solution (this site targets .NET 10; align with your host). You do not need Node.js to consume the published NuGet package because assets ship inside the package. You only need Node if you <a class="govuk-link" href="https://github.com/DFE-Digital/dfe-frontend">build the RCL from source</a>. Your app should already call <code>AddControllersWithViews</code> or use Razor Pages.
+    </p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8" id="install-nuget">Install the package</h2>
+    <p class="govuk-body">
+      From your web project folder, add the package (adjust the version to match what you need):
+    </p>
+    <pre class="govuk-body govuk-!-margin-bottom-4" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>dotnet add package DfEDigital.Frontend.AspNetCore --version 3.0.0</code></pre>
+    <p class="govuk-body">
+      Or in your <code>.csproj</code>:
+    </p>
+    <pre class="govuk-body govuk-!-margin-bottom-4" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>&lt;PackageReference Include="DfEDigital.Frontend.AspNetCore" Version="3.0.0" /&gt;</code></pre>
+    <p class="govuk-body">
+      See <a class="govuk-link" href="https://www.nuget.org/packages/DfEDigital.Frontend.AspNetCore" rel="noopener noreferrer">nuget.org</a> for the latest version. After restore and build, static web assets from the package are available automatically.
+    </p>
+    <h3 class="govuk-heading-s govuk-!-margin-top-6 govuk-!-margin-bottom-2">Working from the dfe-frontend repo</h3>
+    <p class="govuk-body">
+      Build <code>@@dfedigital/dfe-frontend</code> so <code>dist/</code> exists, then reference the RCL project:
+    </p>
+    <pre class="govuk-body govuk-!-margin-bottom-4" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>cd path/to/dfe-frontend
+npm install
+npm run build --workspace=@@dfedigital/dfe-frontend</code></pre>
+    <pre class="govuk-body govuk-!-margin-bottom-4" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>dotnet add path/to/Your.WebApp.csproj path/to/dfe-frontend/packages/dfe-frontend-aspnetcore/Dfe.Frontend.AspNetCore.csproj</code></pre>
+    <p class="govuk-body">
+      Adjust paths for your machine. If CI cannot run Node, you can build with <code>/p:SkipDfeFrontendAssetCopy=true</code> and supply assets another way. Production should still ship the expected files.
+    </p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8" id="mvc-tag-helpers">MVC and tag helpers</h2>
+    <p class="govuk-body">
+      In <code>Program.cs</code>, register the RCL so Razor discovers views and tag helpers:
+    </p>
+    <pre class="govuk-body govuk-!-margin-bottom-4" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>using Dfe.Frontend.AspNetCore;
+
+builder.Services
+  .AddControllersWithViews()
+  .AddApplicationPart(DfeFrontendAspNetCore.Assembly);</code></pre>
+    <p class="govuk-body">
+      In <code>Views/_ViewImports.cshtml</code>:
+    </p>
+    <pre class="govuk-body govuk-!-margin-bottom-4" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>@@addTagHelper *, Dfe.Frontend.AspNetCore</code></pre>
+    <p class="govuk-body">
+      Keep your existing Microsoft tag helper imports for forms and links.
+    </p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8" id="static-files">Static files</h2>
+    <p class="govuk-body">
+      Call <code>app.UseStaticFiles()</code> so <code>wwwroot</code> and RCL <code>_content</code> URLs work. With the published NuGet package, CSS, JS, logos, and <code>manifest.json</code> are served from paths such as:
+    </p>
+    <pre class="govuk-body govuk-!-margin-bottom-4" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>/_content/DfEDigital.Frontend.AspNetCore/dfe/dfe.min.css
+/_content/DfEDigital.Frontend.AspNetCore/dfe/dfe-frontend.iife.min.js
+/_content/DfEDigital.Frontend.AspNetCore/dfe/manifest.json</code></pre>
+    <p class="govuk-body">
+      When you build the RCL from the monorepo, <code>dist/</code> is copied into the library <code>wwwroot/dfe/</code> at build time.
+    </p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8" id="layout">Layout</h2>
+    <p class="govuk-body">
+      In your shared layout, load GOV.UK Frontend CSS (npm, vendor folder, or pinned CDN for v6). Load DfE CSS from the RCL with a tilde URL so fingerprinting works:
+    </p>
+    <pre class="govuk-body govuk-!-margin-bottom-4" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>&lt;link rel="stylesheet" href="~/_content/DfEDigital.Frontend.AspNetCore/dfe/dfe.min.css" asp-append-version="true" /&gt;</code></pre>
+    <p class="govuk-body">
+      Load GOV.UK UMD bundle, then the DfE IIFE bundle (defer both), and initialise on DOM ready:
+    </p>
+    <pre class="govuk-body govuk-!-margin-bottom-4" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>&lt;script defer src="https://cdn.jsdelivr.net/npm/govuk-frontend@@6.1.0/dist/govuk/all.bundle.min.js" crossorigin="anonymous"&gt;&lt;/script&gt;
+&lt;script defer src="~/_content/DfEDigital.Frontend.AspNetCore/dfe/dfe-frontend.iife.min.js" asp-append-version="true"&gt;&lt;/script&gt;
+&lt;script&gt;
+  window.addEventListener('DOMContentLoaded', function () {
+    if (window.GOVUKFrontend?.initAll) window.GOVUKFrontend.initAll();
+    if (window.DfeFrontend?.initAll) window.DfeFrontend.initAll();
+  });
+&lt;/script&gt;</code></pre>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8" id="fonts">Transport fonts</h2>
+    <p class="govuk-body">
+      Pre-built GOV.UK CSS expects fonts at <code>/assets/fonts/</code>. Copy files from <code>govuk-frontend/dist/govuk/assets/fonts/</code> to <code>wwwroot/assets/fonts/</code>. This documentation site does the same so Transport loads locally.
+    </p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8" id="verify">Run and verify</h2>
+    <p class="govuk-body">
+      Run <code>dotnet run</code>, open the site, and in browser devtools confirm <code>dfe.min.css</code>, GOV.UK CSS and JS, and fonts return HTTP 200. Try components that use DfE tag helpers and GOV.UK interactive patterns to confirm both initialisers ran.
+    </p>
+    <p class="govuk-body govuk-!-margin-bottom-0">
+      For CDN and SRI without the RCL copy step, see <a class="govuk-link" href="/getting-started/compiled-css-and-js">Compiled CSS and JavaScript</a>.
+    </p>
+  </div>
+</div>

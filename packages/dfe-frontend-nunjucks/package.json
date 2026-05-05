@@ -1,0 +1,28 @@
+{
+  "name": "@dfedigital/dfe-frontend-nunjucks",
+  "version": "3.0.3",
+  "description": "Nunjucks macros for DfE Frontend components.",
+  "license": "MIT",
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "build": "node -e \"process.exit(0)\"",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "govuk-frontend": "^6.1.0"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.2",
+    "jsdom": "^25.0.1",
+    "nunjucks": "^3.2.4",
+    "vitest": "^2.1.9"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

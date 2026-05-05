@@ -1,0 +1,126 @@
+@model Dfe.Frontend.Preview.Web.Models.ComponentExampleModel
+@{
+  var baseId = "example-" + Model.Id;
+  var slug = ViewData["ComponentSlug"] as string ?? "";
+  var previewUrl = Url.Action("ComponentExamplePreview", "Components", new { slug, exampleId = Model.Id }) ?? "#";
+  var hasAspNet = !string.IsNullOrWhiteSpace(Model.AspNet);
+  var flushPreview = string.Equals(slug, "interruption-page", StringComparison.OrdinalIgnoreCase);
+}
+<section class="govuk-!-margin-bottom-8" aria-labelledby="@(baseId)-title">
+  <h2 class="govuk-heading-l" id="@(baseId)-title">@Model.Title</h2>
+
+  <div class="dfe-docs-example-wrapper">
+    <div class="dfe-docs-example dfe-docs-example--tabs@(flushPreview ? " dfe-docs-example--flush-preview" : "")">
+      <div class="dfe-docs-example__toolbar">
+        <a class="dfe-docs-example__new-window govuk-link" href="@previewUrl" target="_blank" rel="noopener noreferrer">
+          Open this example in a new tab<span class="govuk-visually-hidden"> (@Model.Title)</span>
+        </a>
+      </div>
+      <div class="dfe-docs-example__canvas">
+        <div class="dfe-docs-example__preview fips-preview" data-fips-preview>
+          @Html.Raw(Model.PreviewHtml)
+        </div>
+      </div>
+    </div>
+
+    <div class="js-only dfe-docs-example__tabs-wrap">
+      <div class="dfe-docs-code-tabs" data-dfe-docs-code-tabs>
+        <ul class="dfe-docs-code-tabs__list" role="tablist" aria-label="Code examples">
+          <li class="dfe-docs-code-tabs__item" role="presentation">
+            <button type="button" class="dfe-docs-code-tabs__tab dfe-docs-code-tabs__tab--selected" role="tab" id="@(baseId)-tab-html" aria-controls="@(baseId)-panel-html" aria-selected="true" tabindex="0">HTML</button>
+          </li>
+          <li class="dfe-docs-code-tabs__item" role="presentation">
+            <button type="button" class="dfe-docs-code-tabs__tab" role="tab" id="@(baseId)-tab-njk" aria-controls="@(baseId)-panel-njk" aria-selected="false" tabindex="-1">Nunjucks</button>
+          </li>
+          <li class="dfe-docs-code-tabs__item" role="presentation">
+            <button type="button" class="dfe-docs-code-tabs__tab" role="tab" id="@(baseId)-tab-aspnet" aria-controls="@(baseId)-panel-aspnet" aria-selected="false" tabindex="-1">ASP.NET Core</button>
+          </li>
+        </ul>
+
+        <div class="dfe-docs-code-tabs__body">
+          <div class="dfe-docs-code-tabs__panels">
+          <div class="dfe-docs-code-tabs__panel" role="tabpanel" id="@(baseId)-panel-html" aria-labelledby="@(baseId)-tab-html">
+            <div class="dfe-docs-example__code">
+              <div class="dfe-docs-code-toolbar">
+                <button type="button" class="dfe-docs-code-copy govuk-button govuk-button--secondary" data-dfe-docs-copy="@(baseId)-code-html">Copy code</button>
+              </div>
+              <pre class="dfe-docs-example__pre" tabindex="0"><code id="@(baseId)-code-html" class="dfe-docs-example__code-inner language-html">@Model.Html</code></pre>
+            </div>
+          </div>
+
+          <div class="dfe-docs-code-tabs__panel" role="tabpanel" id="@(baseId)-panel-njk" aria-labelledby="@(baseId)-tab-njk" hidden>
+            <div class="dfe-docs-example__code">
+              <div class="dfe-docs-code-toolbar">
+                <button type="button" class="dfe-docs-code-copy govuk-button govuk-button--secondary" data-dfe-docs-copy="@(baseId)-code-njk">Copy code</button>
+              </div>
+              <pre class="dfe-docs-example__pre" tabindex="0"><code id="@(baseId)-code-njk" class="dfe-docs-example__code-inner language-njk">@Model.Nunjucks</code></pre>
+            </div>
+          </div>
+
+          <div class="dfe-docs-code-tabs__panel" role="tabpanel" id="@(baseId)-panel-aspnet" aria-labelledby="@(baseId)-tab-aspnet" hidden>
+            @if (hasAspNet)
+            {
+              <div class="dfe-docs-example__code">
+                <div class="dfe-docs-code-toolbar">
+                  <button type="button" class="dfe-docs-code-copy govuk-button govuk-button--secondary" data-dfe-docs-copy="@(baseId)-code-aspnet">Copy code</button>
+                </div>
+                <pre class="dfe-docs-example__pre" tabindex="0"><code id="@(baseId)-code-aspnet" class="dfe-docs-example__code-inner language-cshtml">@Model.AspNet</code></pre>
+              </div>
+            }
+            else
+            {
+              <div class="dfe-docs-code-tabs__empty govuk-!-padding-4">
+                <p class="govuk-body govuk-!-margin-bottom-0">There is no ASP.NET Core tag helper documented for this component yet. Use the <strong>HTML</strong> or <strong>Nunjucks</strong> tab, or add a tag helper in <code class="govuk-body">Dfe.Frontend.AspNetCore</code>.</p>
+              </div>
+            }
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="no-js-only govuk-!-margin-top-4">
+    <p class="govuk-body govuk-!-margin-bottom-2"><strong>Code snippets</strong> (expand each section; copy buttons work without tabs):</p>
+    <details class="govuk-details govuk-!-margin-bottom-2">
+      <summary class="govuk-details__summary"><span class="govuk-details__summary-text">HTML</span></summary>
+      <div class="govuk-details__text govuk-!-padding-0">
+        <div class="dfe-docs-example__code">
+          <div class="dfe-docs-code-toolbar">
+            <button type="button" class="dfe-docs-code-copy govuk-button govuk-button--secondary" data-dfe-docs-copy="@(baseId)-fallback-html">Copy code</button>
+          </div>
+          <pre class="dfe-docs-example__pre" tabindex="0"><code id="@(baseId)-fallback-html" class="dfe-docs-example__code-inner language-html">@Model.Html</code></pre>
+        </div>
+      </div>
+    </details>
+    <details class="govuk-details govuk-!-margin-bottom-2">
+      <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Nunjucks</span></summary>
+      <div class="govuk-details__text govuk-!-padding-0">
+        <div class="dfe-docs-example__code">
+          <div class="dfe-docs-code-toolbar">
+            <button type="button" class="dfe-docs-code-copy govuk-button govuk-button--secondary" data-dfe-docs-copy="@(baseId)-fallback-njk">Copy code</button>
+          </div>
+          <pre class="dfe-docs-example__pre" tabindex="0"><code id="@(baseId)-fallback-njk" class="dfe-docs-example__code-inner language-njk">@Model.Nunjucks</code></pre>
+        </div>
+      </div>
+    </details>
+    <details class="govuk-details">
+      <summary class="govuk-details__summary"><span class="govuk-details__summary-text">ASP.NET Core</span></summary>
+      <div class="govuk-details__text govuk-!-padding-0">
+        @if (hasAspNet)
+        {
+          <div class="dfe-docs-example__code">
+            <div class="dfe-docs-code-toolbar">
+              <button type="button" class="dfe-docs-code-copy govuk-button govuk-button--secondary" data-dfe-docs-copy="@(baseId)-fallback-aspnet">Copy code</button>
+            </div>
+            <pre class="dfe-docs-example__pre" tabindex="0"><code id="@(baseId)-fallback-aspnet" class="dfe-docs-example__code-inner language-cshtml">@Model.AspNet</code></pre>
+          </div>
+        }
+        else
+        {
+          <p class="govuk-body govuk-!-margin-bottom-0 govuk-!-padding-4">No ASP.NET Core tag helper documented yet.</p>
+        }
+      </div>
+    </details>
+  </div>
+</section>

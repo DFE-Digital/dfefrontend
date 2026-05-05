@@ -1,0 +1,50 @@
+@model Dfe.Frontend.Preview.Web.Models.ComponentPageModel
+@{
+    ViewData["Title"] = Model.Title;
+    ViewData["ComponentSlug"] = Model.Slug;
+}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-one-quarter">
+    @if (ViewData["AllComponentSummaries"] is IReadOnlyList<ComponentSummary> allComponents)
+    {
+      @await Html.PartialAsync("_AllComponentsNav", allComponents)
+    }
+  </div>
+  <div class="govuk-grid-column-three-quarters">
+    <div id="overview">
+      <span class="govuk-tag govuk-tag--blue govuk-!-margin-bottom-4">@Model.Status</span>
+
+      <h1 class="govuk-heading-xl">@Model.Title</h1>
+
+      <dl class="govuk-summary-list govuk-!-margin-bottom-6">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Available from</dt>
+          <dd class="govuk-summary-list__value">@Model.AvailableFrom and above</dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">GOV.UK Frontend</dt>
+          <dd class="govuk-summary-list__value">@(string.IsNullOrWhiteSpace(Model.GovukFrontend) ? "—" : Model.GovukFrontend)</dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">JavaScript</dt>
+          <dd class="govuk-summary-list__value">@Model.Javascript</dd>
+        </div>
+      </dl>
+
+      @if (!string.IsNullOrWhiteSpace(Model.Summary))
+      {
+        <p class="govuk-body">@Model.Summary</p>
+      }
+    </div>
+
+    @foreach (var ex in Model.Examples)
+    {
+      @await Html.PartialAsync("_ComponentExample", ex)
+    }
+
+    <div class="govuk-!-margin-top-8 govuk-body">
+      @Html.Raw(Model.BodyHtml)
+    </div>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+{
+  "name": "@dfedigital/dfe-prototype-kit-plugin",
+  "version": "3.0.3",
+  "description": "GOV.UK Prototype Kit plugin for DfE Frontend layouts, macros and admin helpers.",
+  "license": "MIT",
+  "exports": {
+    "./routes": "./routes/index.cjs",
+    "./govuk-prototype-kit.config.json": "./govuk-prototype-kit.config.json"
+  },
+  "scripts": {
+    "build": "node ./scripts/sync-nunjucks.mjs",
+    "test": "node -e \"process.exit(0)\""
+  },
+  "main": "./routes/index.cjs",
+  "dependencies": {
+    "@dfedigital/dfe-frontend": "*",
+    "@dfedigital/dfe-frontend-nunjucks": "*",
+    "sql.js": "^1.12.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "govuk-prototype-kit.config.json",
+    "nunjucks",
+    "styles",
+    "scripts",
+    "routes",
+    "templates",
+    ".prototype",
+    "README.md"
+  ]
+}

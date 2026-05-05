@@ -1,0 +1,336 @@
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-one-quarter">
+    @{
+      var onPageLinks = new[]
+      {
+        new DocsSideNavLink { Href = "#overview", Text = "Overview" },
+        new DocsSideNavLink { Href = "#packages", Text = "Packages" },
+        new DocsSideNavLink { Href = "#versions", Text = "Versions" },
+        new DocsSideNavLink { Href = "#javascript-api", Text = "JavaScript" },
+        new DocsSideNavLink { Href = "#sass", Text = "Sass" },
+        new DocsSideNavLink { Href = "#browsers", Text = "Browsers" },
+        new DocsSideNavLink { Href = "#accessibility", Text = "Accessibility" },
+        new DocsSideNavLink { Href = "#tests", Text = "Tests" },
+        new DocsSideNavLink { Href = "#working-in-the-repository", Text = "Working in the repository" },
+        new DocsSideNavLink { Href = "#templates", Text = "Templates" },
+        new DocsSideNavLink { Href = "#source", Text = "Source and related docs" },
+      };
+    }
+    @await Html.PartialAsync("_DocsSideNav", new DocsSideNavModel
+    {
+      AriaLabel = "On this page",
+      Heading = "On this page",
+      PanelId = "dfe-docs-technical-onpage",
+      Links = onPageLinks,
+    })
+  </div>
+  <div class="govuk-grid-column-three-quarters">
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Technical documentation</h1>
+
+    <p class="govuk-body" id="overview">
+      This section is the engineering reference for DfE Frontend: what ships where, how versions line up, which entrypoints to use, and how accessibility and tests apply for service teams and for contributors to the libraries. Use <a class="govuk-link" href="/getting-started">Getting started</a> for step-by-step install, and <a class="govuk-link" href="/components">Components</a> for UI examples and copy-paste markup.
+    </p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8" id="packages">Packages</h2>
+    <p class="govuk-body">
+      DfE Frontend is distributed as npm packages, a GOV.UK Prototype Kit plugin, and an ASP.NET Core Razor Class Library. Pick the row that matches your stack.
+    </p>
+    <div class="govuk-table__wrapper govuk-!-margin-bottom-6">
+      <table class="govuk-table">
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header">Package</th>
+            <th scope="col" class="govuk-table__header">Role</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell"><code class="govuk-body">@@dfedigital/dfe-frontend</code></td>
+            <td class="govuk-table__cell">Sass, compiled CSS and JS, <code>initAll()</code>. Core runtime for services.</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell"><code class="govuk-body">@@dfedigital/dfe-frontend-nunjucks</code></td>
+            <td class="govuk-table__cell">Nunjucks macros (<code>dfeCard</code>, <code>dfeTable</code>, …) for Node hosts and the kit.</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell"><code class="govuk-body">@@dfedigital/dfe-prototype-kit-plugin</code></td>
+            <td class="govuk-table__cell">GOV.UK Prototype Kit integration (Sass, scripts, routes, templates).</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell"><code class="govuk-body">DfEDigital.Frontend.AspNetCore</code> (NuGet)</td>
+            <td class="govuk-table__cell">RCL: static assets under <code>/_content/DfEDigital.Frontend.AspNetCore/</code>, tag helpers, assembly <code>Dfe.Frontend.AspNetCore</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8" id="versions">Versions</h2>
+    <p class="govuk-body">
+      Keep GOV.UK Frontend and DfE Frontend on compatible majors (this site pins GOV.UK 6.1.x and DfE 3.x). Align NuGet package <code>DfEDigital.Frontend.AspNetCore</code> with the same DfE major as <code>@@dfedigital/dfe-frontend</code> so CSS, JS, and tag helpers stay in sync.
+    </p>
+    <p class="govuk-body">
+      Published artefacts include <code>manifest.json</code> next to <code>dist/</code> for Subresource Integrity when you load files from npm mirrors or a CDN. See <a class="govuk-link" href="/getting-started/compiled-css-and-js">Compiled CSS and JavaScript</a>.
+    </p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8" id="javascript-api">JavaScript</h2>
+    <p class="govuk-body">
+      Components use <code>data-module="dfe-f-…"</code> hooks. After GOV.UK’s initialiser, call <code>DfeFrontend.initAll()</code> from the IIFE bundle, or <code>import { initAll } from '@@dfedigital/dfe-frontend'</code> when bundling ESM. Behaviour includes modals, sortable tables, copy buttons, side navigation, and back-to-top. Details sit with each component in <a class="govuk-link" href="/components">Components</a>.
+    </p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8" id="sass">Sass</h2>
+    <p class="govuk-body">
+      The <code>@@dfedigital/dfe-frontend</code> package publishes Sass entrypoints on top of GOV.UK Frontend. Your build must compile with load paths that include <code>node_modules</code>. The package exposes <code>dfe.scss</code> and per-component Sass under <code>components/</code>. Layer DfE after GOV.UK.
+    </p>
+
+    <h3 class="govuk-heading-s govuk-!-margin-top-6">Full stylesheet</h3>
+    <p class="govuk-body">Import GOV.UK first, then DfE. Example:</p>
+    <pre class="govuk-body govuk-!-margin-bottom-6" style="white-space:pre-wrap;background:#f3f2f1;padding:1rem;overflow:auto;"><code>@@use "govuk-frontend/dist/govuk/index" as govuk;
+@@use "@@dfedigital/dfe-frontend/dfe.scss" as dfe;</code></pre>
+    <p class="govuk-body">
+      The published <code>dfe.scss</code> forwards settings, tools, brand helpers and component styles (card, stat card, table, header, badge, and so on).
+    </p>
+
+    <h3 class="govuk-heading-s govuk-!-margin-top-6">Selective adoption</h3>
+    <p class="govuk-body govuk-!-margin-bottom-6">
+      You can adopt individual concerns (for example only component partials) if your bundler supports granular <code>@@use</code>. Keep GOV.UK as the foundation and avoid duplicating compiled GOV.UK CSS inside DfE packages.
+    </p>
+
+    <div class="govuk-inset-text govuk-!-margin-bottom-0">
+      <p class="govuk-body govuk-!-margin-bottom-0">
+        For pre-built CSS instead of Sass, see <a class="govuk-link" href="/getting-started/compiled-css-and-js">Compiled CSS and JavaScript</a>. For ASP.NET Core, see <a class="govuk-link" href="/getting-started/aspnet-core">ASP.NET Core</a>.
+      </p>
+    </div>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8" id="browsers">Browsers</h2>
+    <p class="govuk-body">
+      Follow <a class="govuk-link" href="https://frontend.design-system.service.gov.uk/browser-support/">GOV.UK Frontend browser support</a> as the baseline. DfE patterns use the same modern baseline (for example native <code>&lt;dialog&gt;</code> where used). Provide fallbacks if you must support legacy browsers.
+    </p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8" id="accessibility">Accessibility</h2>
+
+    <h3 class="govuk-heading-s govuk-!-margin-top-6 govuk-!-margin-bottom-2">For services that use these components</h3>
+    <p class="govuk-body">
+      DfE Frontend aims to meet WCAG 2.2 AA. Automated tests catch many problems; you still need to test real journeys by hand.
+    </p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Keyboard: focus order, modals and dialogs, skip link, interactive tables.</li>
+      <li>Screen readers: headings, live regions, dialog titles.</li>
+      <li>Zoom and reflow to 200 percent and small viewports (320px width).</li>
+      <li>Colour: do not rely on colour alone for status. Use text or patterns as well.</li>
+    </ul>
+    <p class="govuk-body">
+      If you use continuous integration, add an axe or equivalent step for pages that use these components, similar to the upstream repository.
+    </p>
+
+    <h3 class="govuk-heading-s govuk-!-margin-top-6 govuk-!-margin-bottom-2">For contributors working inside the libraries</h3>
+    <p class="govuk-body">
+      Meet the same WCAG bar for new or changed markup, styles, and behaviour: keyboard access, semantics before ARIA, exposed name, role, and state, contrast and reflow, and motion preferences where relevant. The repository runs Vitest with axe-core against representative HTML (<code class="govuk-body-s">packages/dfe-frontend/src/test/html-smoke-a11y.test.mjs</code>) and Nunjucks macro output (<code class="govuk-body-s">packages/dfe-frontend-nunjucks/src/test/macros-a11y.test.mjs</code>). Extend those tests when you change output. Automation does not replace manual checks before release. Resolve serious defects before changes are recommended widely. See <a class="govuk-link" href="/contributing/process#contribution-flow">Contribution process</a>.
+    </p>
+    <p class="govuk-body">
+      Run tests from the monorepo root (adjust the workspace name if yours differs):
+    </p>
+    <pre class="govuk-body govuk-!-margin-bottom-4" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>npm run test --workspace=@@dfedigital/dfe-frontend</code></pre>
+    <p class="govuk-body">
+      Authoritative rules for auditing custom markup sit in the design specification pack under the <code>spec</code> folder in the DfE Frontend repository.
+    </p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8" id="tests">Tests</h2>
+    <p class="govuk-body">
+      Changes to the monorepo must keep <code class="govuk-body">npm run build</code> and <code class="govuk-body">npm run test</code> passing. From the root of <a class="govuk-link" href="https://github.com/DFE-Digital/dfe-frontend" rel="noopener noreferrer">DFE-Digital/dfe-frontend</a>, <code class="govuk-body">npm run build</code> runs Turborepo builds for each package; <code class="govuk-body">npm run test</code> runs Vitest in workspaces that define tests (<code class="govuk-body">src/**/*.test.mjs</code>). Focus one workspace with <code class="govuk-body">npm run test --workspace=@@dfedigital/dfe-frontend</code> (match the name in that package’s <code class="govuk-body">package.json</code>).
+    </p>
+    <p class="govuk-body">
+      Before large or cross-cutting changes, run <code class="govuk-body">npm run test:all</code>. That adds Playwright end-to-end tests and .NET tests for the Razor Class Library (<code class="govuk-body">DfEDigital.Frontend.AspNetCore</code> / <code class="govuk-body">Dfe.Frontend.AspNetCore</code>). When you alter components, add or extend tests for JavaScript helpers, HTML fragments in the smoke suite, and macro renders in the Nunjucks accessibility suite as appropriate. Run build and test locally before opening or updating a pull request.
+    </p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8" id="working-in-the-repository">Working in the repository</h2>
+    <p class="govuk-body">
+      <a class="govuk-link" href="https://github.com/DFE-Digital/dfe-frontend" rel="noopener noreferrer">DFE-Digital/dfe-frontend</a> is a monorepo: Sass and ES modules, Nunjucks macros, the Prototype Kit plugin, <code class="govuk-body">create-dfe-prototype</code>, and the ASP.NET Core RCL live together and build on GOV.UK Frontend 6.1.x. Design notes and backlog context sit under <code class="govuk-body">spec/</code>. Coding conventions are summarised under <a class="govuk-link" href="/contributing/frontend-standards">Frontend standards</a>.
+    </p>
+    <p class="govuk-body">
+      You need Node.js 20 or newer for install, build, and test. Use the .NET 10 SDK only when you work on the RCL (<code class="govuk-body">packages/dfe-frontend-aspnetcore/</code>). At the repo root: <code class="govuk-body">npm install</code> then <code class="govuk-body">npm run build</code>. For a single package while iterating, <code class="govuk-body">npm run build --workspace=@@dfedigital/dfe-frontend</code>. Run <code class="govuk-body">npm run test</code> before review; use <code class="govuk-body">npm run test:all</code> when your change might affect browser or .NET consumers.
+    </p>
+    <p class="govuk-body">
+      Prefer pull requests that stick to one main topic, describe what changed and why, note impacts for package consumers, and include screenshots for visual or macro changes when helpful. Shipping paths for npm, CDN, and NuGet are described in <code class="govuk-body">docs/distribution.md</code> in the repo. This documentation site lives in a separate repository. Update component pages under <code class="govuk-body">Content/components</code> when you add or rename library surface area.
+    </p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8" id="templates">Templates</h2>
+    <p class="govuk-body">
+      Starter text for common artefacts around <a class="govuk-link" href="https://github.com/DFE-Digital/dfe-frontend" rel="noopener noreferrer">DFE-Digital/dfe-frontend</a>: pull requests, GitHub issues, release notes, changelog entries, and internal comms. Expand each block to copy and adapt; align with <a class="govuk-link" href="/contributing/process#contributor-checklist">Contributor checklist</a> where relevant.
+    </p>
+
+    <h3 class="govuk-heading-s govuk-!-margin-top-6 govuk-!-margin-bottom-2" id="templates-pull-request">Pull request</h3>
+    <p class="govuk-body">
+      Describe intent, scope, consumer risk, and verification for reviewers.
+    </p>
+    <details class="govuk-details govuk-!-margin-bottom-6">
+      <summary class="govuk-details__summary">
+        <span class="govuk-details__summary-text">Example pull request template</span>
+      </summary>
+      <div class="govuk-details__text">
+        <pre class="govuk-body govuk-!-margin-bottom-0" tabindex="0" style="overflow:auto;white-space:pre-wrap;background:#f3f2f1;padding:1rem;"><code>## Summary
+
+What this PR changes and why.
+
+## Type of change
+
+- [ ] Bug fix
+- [ ] New feature or component
+- [ ] Documentation only
+- [ ] Breaking change (describe migration notes below)
+
+## Verification
+
+- [ ] npm run lint (files touched)
+- [ ] npm run build (or targeted workspace build)
+- [ ] npm run test (or npm run test:all if cross-cutting)
+- [ ] Accessibility checks / tests updated where markup or behaviour changed
+- [ ] Design-system docs updated if user-facing surface changed (dfe-design-system Content/components or related pages)
+
+## Screenshots or evidence
+
+Optional, especially for visual or macro output changes.
+
+## Risk for consumers
+
+npm, NuGet, breaking HTML, JS, or required assets.
+
+Fixes #issue-number</code></pre>
+      </div>
+    </details>
+
+    <h3 class="govuk-heading-s govuk-!-margin-top-6 govuk-!-margin-bottom-2" id="templates-release-notes">Release notes</h3>
+    <p class="govuk-body">
+      Structure for GitHub release notes or a release announcement (pair with package version numbers).
+    </p>
+    <details class="govuk-details govuk-!-margin-bottom-6">
+      <summary class="govuk-details__summary">
+        <span class="govuk-details__summary-text">Example release notes template</span>
+      </summary>
+      <div class="govuk-details__text">
+        <pre class="govuk-body govuk-!-margin-bottom-0" tabindex="0" style="overflow:auto;white-space:pre-wrap;background:#f3f2f1;padding:1rem;"><code>## @@dfedigital/dfe-frontend X.Y.Z
+
+### Added
+
+- …
+
+### Changed
+
+- …
+
+### Fixed
+
+- …
+
+### Deprecated or removed
+
+- …
+
+### Upgrade notes
+
+Breaking changes, required markup or asset changes for service teams.
+
+### Packages in this release
+
+- @@dfedigital/dfe-frontend X.Y.Z
+- DfEDigital.Frontend.AspNetCore X.Y.Z (NuGet) if published together</code></pre>
+      </div>
+    </details>
+
+    <h3 class="govuk-heading-s govuk-!-margin-top-6 govuk-!-margin-bottom-2" id="templates-change">Change</h3>
+    <p class="govuk-body">
+      Entry for <code class="govuk-body">CHANGELOG.md</code> or a concise “what changed” line in a wider programme record.
+    </p>
+    <details class="govuk-details govuk-!-margin-bottom-6">
+      <summary class="govuk-details__summary">
+        <span class="govuk-details__summary-text">Example changelog / change entry template</span>
+      </summary>
+      <div class="govuk-details__text">
+        <pre class="govuk-body govuk-!-margin-bottom-0" tabindex="0" style="overflow:auto;white-space:pre-wrap;background:#f3f2f1;padding:1rem;"><code>### X.Y.Z (YYYY-MM-DD)
+
+#### Fixed
+- Short imperative sentence ([#123](https://github.com/DFE-Digital/dfe-frontend/pull/123)).
+
+#### Changed
+- …
+
+#### Added
+- …</code></pre>
+      </div>
+    </details>
+
+    <h3 class="govuk-heading-s govuk-!-margin-top-6 govuk-!-margin-bottom-2" id="templates-issue">Issue</h3>
+    <p class="govuk-body">
+      Use for bugs, feature ideas, or documentation gaps on the public repo.
+    </p>
+    <details class="govuk-details govuk-!-margin-bottom-6">
+      <summary class="govuk-details__summary">
+        <span class="govuk-details__summary-text">Example GitHub issue template</span>
+      </summary>
+      <div class="govuk-details__text">
+        <pre class="govuk-body govuk-!-margin-bottom-0" tabindex="0" style="overflow:auto;white-space:pre-wrap;background:#f3f2f1;padding:1rem;"><code>## Summary
+
+One or two sentences on the problem, idea, or documentation gap.
+
+## Steps to reproduce (bugs only)
+
+1.
+2.
+3.
+
+## Expected behaviour
+
+
+## Actual behaviour
+
+
+## Environment
+
+- @@dfedigital/dfe-frontend version (if known):
+- GOV.UK Frontend version (if known):
+- Browser or host (Prototype Kit, ASP.NET Core, etc.):
+
+## Screenshots or sample markup
+
+
+## Would you like to contribute?
+
+- [ ] I intend to open a PR
+- [ ] I would like help scoping this first</code></pre>
+      </div>
+    </details>
+
+    <h3 class="govuk-heading-s govuk-!-margin-top-6 govuk-!-margin-bottom-2" id="templates-comms">Comms</h3>
+    <p class="govuk-body">
+      Short announcement for Slack, email, or community channels when a release ships or a breaking change needs uptake.
+    </p>
+    <details class="govuk-details govuk-!-margin-bottom-6">
+      <summary class="govuk-details__summary">
+        <span class="govuk-details__summary-text">Example comms template</span>
+      </summary>
+      <div class="govuk-details__text">
+        <pre class="govuk-body govuk-!-margin-bottom-0" tabindex="0" style="overflow:auto;white-space:pre-wrap;background:#f3f2f1;padding:1rem;"><code>**DfE Frontend X.Y.Z published**
+
+We’ve released @@dfedigital/dfe-frontend X.Y.Z (NuGet: DfEDigital.Frontend.AspNetCore aligned where applicable).
+
+**Highlights**
+- …
+
+**Actions for teams**
+- Check upgrade notes if you use [component or pattern].
+- Pin or bump versions in line with your change window.
+
+**Links**
+- Release: https://github.com/DFE-Digital/dfe-frontend/releases/tag/vX.Y.Z
+- Technical documentation: https://design.education.gov.uk/… (adjust to your docs URL)
+
+Thanks,
+Name / DesignOps</code></pre>
+      </div>
+    </details>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8" id="source">Source and related docs</h2>
+    <p class="govuk-body govuk-!-margin-bottom-0">
+      Issues and releases are tracked on <a class="govuk-link" href="https://github.com/DFE-Digital/dfe-frontend" rel="noopener noreferrer">GitHub</a>. Organisation-wide contribution rules sit in the <a class="govuk-link" href="https://design.education.gov.uk/design-system/dfe-frontend/contribute">DfE Design Manual (contribute to DfE Frontend)</a>. The full contributing section of this site (process, priorities, standards) is indexed from <a class="govuk-link" href="/contributing">Contributing</a>.
+    </p>
+  </div>
+</div>

@@ -1,0 +1,3 @@
+{% macro dfeBackToTop(params) %}
+<a class="dfe-f-back-to-top govuk-link" href="{{ params.href | default("#top") | e }}" data-module="dfe-f-back-to-top">{{ params.text | default("Back to top") | e }}</a>
+{% endmacro %}

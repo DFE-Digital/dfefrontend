@@ -1,0 +1,119 @@
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-one-quarter">
+    @await Html.PartialAsync("_GettingStartedSectionLinks")
+    @{
+      var onPageLinks = new[]
+      {
+        new DocsSideNavLink { Href = "#when-to-use", Text = "When to use this path" },
+        new DocsSideNavLink { Href = "#install", Text = "Install" },
+        new DocsSideNavLink { Href = "#dist-files", Text = "Files in dist" },
+        new DocsSideNavLink { Href = "#stylesheets", Text = "Stylesheets" },
+        new DocsSideNavLink { Href = "#javascript", Text = "JavaScript" },
+        new DocsSideNavLink { Href = "#fonts", Text = "Transport fonts" },
+        new DocsSideNavLink { Href = "#cdn", Text = "CDN" },
+        new DocsSideNavLink { Href = "#checks", Text = "Before you ship" },
+      };
+    }
+    @await Html.PartialAsync("_DocsSideNav", new DocsSideNavModel
+    {
+      AriaLabel = "On this page",
+      Heading = "On this page",
+      PanelId = "dfe-docs-gs-compiled-onpage",
+      Links = onPageLinks,
+    })
+  </div>
+  <div class="govuk-grid-column-three-quarters">
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Compiled CSS and JavaScript</h1>
+    <p class="govuk-body">
+      Use this path when you only need static files from <code>@@dfedigital/dfe-frontend/dist/</code> plus GOV.UK Frontend. That covers Spring, Rails, Laravel, Express, a CMS, or an internal portal. DfE layers on top of GOV.UK; it does not replace it.
+    </p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8" id="when-to-use">When to use this path</h2>
+    <p class="govuk-body">
+      Choose compiled assets when you cannot use the ASP.NET Core library but you can upload files to a CDN or web root, when you already use a bundler or a simple static host, or when you want immutable CDN URLs with Subresource Integrity from <code>manifest.json</code>.
+    </p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8" id="install">Install</h2>
+    <p class="govuk-body">
+      Add GOV.UK Frontend and DfE Frontend from npm:
+    </p>
+    <pre class="govuk-body govuk-!-margin-bottom-4" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>npm install govuk-frontend @@dfedigital/dfe-frontend</code></pre>
+    <p class="govuk-body">
+      If you work from a clone of the dfe-frontend monorepo, rebuild <code>dist/</code> after you pin versions:
+    </p>
+    <pre class="govuk-body govuk-!-margin-bottom-4" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>npm run build --workspace=@@dfedigital/dfe-frontend</code></pre>
+    <p class="govuk-body-s govuk-hint">
+      Run that from the repo root. Change the workspace name if your checkout differs.
+    </p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8" id="dist-files">Files in <code>dist/</code></h2>
+    <div class="govuk-table__wrapper govuk-!-margin-bottom-6">
+      <table class="govuk-table">
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header">File</th>
+            <th scope="col" class="govuk-table__header">Typical use</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell"><code>dfe.min.css</code></td>
+            <td class="govuk-table__cell">Production stylesheet in <code>&lt;head&gt;</code>.</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell"><code>dfe-frontend.esm.min.js</code></td>
+            <td class="govuk-table__cell"><code>import { initAll }</code> or <code>&lt;script type="module"&gt;</code>.</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell"><code>dfe-frontend.iife.min.js</code></td>
+            <td class="govuk-table__cell">Classic script: <code>window.DfeFrontend.initAll()</code>.</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell"><code>manifest.json</code></td>
+            <td class="govuk-table__cell">SHA-384 hashes for SRI on <code>&lt;link&gt;</code> and <code>&lt;script&gt;</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8" id="stylesheets">Stylesheets</h2>
+    <p class="govuk-body">
+      Load GOV.UK Frontend CSS first (match your major version, for example v6). Load <code>dfe.min.css</code> second. For DfE brand typography, add the Inter font link and <code>use-dfe-brand</code> on <code>&lt;body&gt;</code> as shown on this site under Styles.
+    </p>
+    <pre class="govuk-body govuk-!-margin-bottom-4" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>&lt;link rel="stylesheet" href="/assets/govuk-frontend.min.css" /&gt;
+&lt;link rel="stylesheet" href="/assets/dfe.min.css" /&gt;</code></pre>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8" id="javascript">JavaScript</h2>
+    <p class="govuk-body">
+      Initialise GOV.UK Frontend first (UMD <code>all.bundle.min.js</code> with <code>GOVUKFrontend.initAll()</code>, or ES modules per upstream docs). Never load ESM as a classic script without <code>type="module"</code>. Then initialise DfE Frontend: with the IIFE bundle, load <code>dfe-frontend.iife.min.js</code> and call <code>DfeFrontend.initAll()</code> on DOM ready; with ESM, <code>import { initAll } from '…'</code> then <code>initAll()</code>.
+    </p>
+    <p class="govuk-body">
+      Example for the IIFE pattern after both scripts load with <code>defer</code>:
+    </p>
+    <pre class="govuk-body govuk-!-margin-bottom-4" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>&lt;script&gt;
+  window.addEventListener('DOMContentLoaded', function () {
+    if (window.GOVUKFrontend?.initAll) window.GOVUKFrontend.initAll();
+    if (window.DfeFrontend?.initAll) window.DfeFrontend.initAll();
+  });
+&lt;/script&gt;</code></pre>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8" id="fonts">Transport fonts</h2>
+    <p class="govuk-body">
+      Pre-built GOV.UK CSS expects GDS Transport at <code>/assets/fonts/</code> on your origin. Copy <code>woff</code> and <code>woff2</code> from <code>govuk-frontend/dist/govuk/assets/fonts/</code> into that path on your host (for example <code>wwwroot/assets/fonts</code>). If you compile Sass from GOV.UK instead, URLs can be relative. Retest behind path prefixes or CDNs so font requests still resolve.
+    </p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8" id="cdn">CDN</h2>
+    <p class="govuk-body">
+      After publish, mirrors expose pinned URLs such as:
+    </p>
+    <pre class="govuk-body govuk-!-margin-bottom-4" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>https://cdn.jsdelivr.net/npm/@@dfedigital/dfe-frontend&#64;VERSION/dist/dfe.min.css</code></pre>
+    <p class="govuk-body">
+      Substitute the semver you tested. Copy <code>integrity</code> values from <code>manifest.json</code> in that release. Pin an exact version in production CDN URLs. Do not use floating ranges.
+    </p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8" id="checks">Before you ship</h2>
+    <p class="govuk-body govuk-!-margin-bottom-0">
+      Checklist: GOV.UK CSS before DfE CSS; GOV.UK JS before DfE JS; fonts reachable at <code>/assets/fonts/</code> when you use pre-built GOV.UK CSS; Subresource Integrity on third-party or CDN assets.
+    </p>
+  </div>
+</div>

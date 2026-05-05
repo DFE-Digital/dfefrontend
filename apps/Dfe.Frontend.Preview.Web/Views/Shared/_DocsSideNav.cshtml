@@ -1,0 +1,27 @@
+@model DocsSideNavModel
+@{
+  var pid = Model.PanelId;
+}
+<nav class="dfe-f-side-navigation govuk-!-margin-bottom-6" aria-label="@Model.AriaLabel" data-module="dfe-f-side-navigation">
+  <h2 class="dfe-f-side-navigation__heading govuk-!-margin-bottom-2">@Model.Heading</h2>
+  <button type="button" class="dfe-f-side-navigation__toggle" aria-controls="@pid" aria-expanded="false">
+    @Model.Heading
+  </button>
+  <ul id="@pid" class="dfe-f-side-navigation__list" hidden>
+    @foreach (var link in Model.Links)
+    {
+      <li class="dfe-f-side-navigation__item@(link.Current ? " dfe-f-side-navigation__item--current" : "")">
+        @if (link.Current)
+        {
+          <a class="dfe-f-side-navigation__link govuk-link govuk-link--no-visited-state govuk-link--no-underline" href="@link.Href" aria-current="page">
+            <span class="govuk-visually-hidden">Current page: </span>@link.Text
+          </a>
+        }
+        else
+        {
+          <a class="dfe-f-side-navigation__link govuk-link govuk-link--no-visited-state govuk-link--no-underline" href="@link.Href">@link.Text</a>
+        }
+      </li>
+    }
+  </ul>
+</nav>

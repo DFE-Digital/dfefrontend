@@ -1,0 +1,6 @@
+/* DfE components + brand helpers (GOV.UK core must be loaded by the kit separately).
+   @use must be first — before any @import (including font URLs). */
+@use '../../dfe-frontend/src/dfe.scss' as *;
+
+/* Optional: Inter — load via GOV.UK template head when using use-dfe-brand */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');

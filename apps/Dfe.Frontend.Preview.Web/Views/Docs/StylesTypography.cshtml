@@ -1,0 +1,110 @@
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-one-quarter">
+    @await Html.PartialAsync("_StylesSectionLinks")
+  </div>
+  <div class="govuk-grid-column-three-quarters">
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Typography</h1>
+
+    <p class="govuk-body">
+      DfE Frontend follows <strong>GOV.UK typography</strong>: use the same semantic heading tags, GOV.UK heading and body classes, and content rules as the
+      <a class="govuk-link" href="https://design-system.service.gov.uk/styles/type-scale/">GOV.UK Design System — Type scale</a>.
+      For how to structure headings on a page — including default versus long-form scales, hierarchy, and captions — follow
+      <a class="govuk-link" href="https://design-system.service.gov.uk/styles/headings/">GOV.UK Design System — Headings</a>.
+    </p>
+
+    <h2 class="govuk-heading-l govuk-!-margin-top-8">Headings</h2>
+    <p class="govuk-body">
+      Use heading tags (<code class="govuk-body">&lt;h1&gt;</code>, <code class="govuk-body">&lt;h2&gt;</code>, and so on) for structure, and apply GOV.UK heading classes (for example <code class="govuk-body">govuk-heading-l</code>, <code class="govuk-body">govuk-heading-m</code>) to style them — as described on
+      <a class="govuk-link" href="https://design-system.service.gov.uk/styles/headings/">Headings</a>.
+      Write all headings in <strong>sentence case</strong>.
+    </p>
+    <p class="govuk-body">
+      For <strong>question pages</strong> or similar, follow the usual hierarchy: for example <code class="govuk-body">govuk-heading-l</code> on the <code class="govuk-body">&lt;h1&gt;</code>, then <code class="govuk-body">govuk-heading-m</code> on <code class="govuk-body">&lt;h2&gt;</code>, and <code class="govuk-body">govuk-heading-s</code> on <code class="govuk-body">&lt;h3&gt;</code>.
+    </p>
+    <p class="govuk-body">
+      If the page has <strong>lots of long-form content</strong>, start one step larger: <code class="govuk-body">govuk-heading-xl</code> on <code class="govuk-body">&lt;h1&gt;</code>, <code class="govuk-body">govuk-heading-l</code> on <code class="govuk-body">&lt;h2&gt;</code>, <code class="govuk-body">govuk-heading-m</code> on <code class="govuk-body">&lt;h3&gt;</code>, and so on — matching the “long form content” pattern on GOV.UK.
+    </p>
+
+    <h3 class="govuk-heading-m govuk-!-margin-top-8">Default heading scale (example)</h3>
+    <p class="govuk-body govuk-!-margin-bottom-2">Same pattern as GOV.UK’s default headings example:</p>
+    <div class="dfe-docs-example-wrapper govuk-!-margin-bottom-8">
+      <div class="dfe-docs-example govuk-!-padding-4">
+        <h1 class="govuk-heading-l govuk-!-margin-bottom-4">govuk-heading-l</h1>
+        <h2 class="govuk-heading-m govuk-!-margin-bottom-3">govuk-heading-m</h2>
+        <h3 class="govuk-heading-s govuk-!-margin-bottom-2">govuk-heading-s</h3>
+      </div>
+    </div>
+
+    <h3 class="govuk-heading-m govuk-!-margin-top-8">Long-form content heading scale (example)</h3>
+    <p class="govuk-body govuk-!-margin-bottom-2">When the page has substantial body content, use the larger scale (see GOV.UK Headings — long form):</p>
+    <div class="dfe-docs-example-wrapper govuk-!-margin-bottom-8">
+      <div class="dfe-docs-example govuk-!-padding-4">
+        <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">govuk-heading-xl</h1>
+        <h2 class="govuk-heading-l govuk-!-margin-bottom-3">govuk-heading-l</h2>
+        <h3 class="govuk-heading-m govuk-!-margin-bottom-2">govuk-heading-m</h3>
+      </div>
+    </div>
+
+    <h3 class="govuk-heading-m govuk-!-margin-top-8">Headings with captions</h3>
+    <p class="govuk-body">
+      To show a page belongs to a wider section, use a <strong>caption</strong> above the main heading — see
+      <a class="govuk-link" href="https://design-system.service.gov.uk/styles/headings/#headings-with-captions">Headings with captions</a> on GOV.UK.
+    </p>
+    <div class="dfe-docs-example-wrapper govuk-!-margin-bottom-4">
+      <div class="dfe-docs-example govuk-!-padding-4">
+        <span class="govuk-caption-xl">govuk-caption-xl</span>
+        <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">govuk-heading-xl</h1>
+        <span class="govuk-caption-l">govuk-caption-l</span>
+        <h1 class="govuk-heading-l govuk-!-margin-bottom-4">govuk-heading-l</h1>
+        <span class="govuk-caption-m">govuk-caption-m</span>
+        <h1 class="govuk-heading-m govuk-!-margin-bottom-0">govuk-heading-m</h1>
+      </div>
+    </div>
+    <p class="govuk-body govuk-!-margin-bottom-8">
+      If the caption should be part of the page heading for assistive technologies, you can nest the caption inside the <code class="govuk-body">&lt;h1&gt;</code> — see GOV.UK’s nested example on the same page.
+    </p>
+
+    <h2 class="govuk-heading-l govuk-!-margin-top-8">Body text, links and lists</h2>
+    <p class="govuk-body">
+      Use <strong>GOV.UK typography classes</strong> — for example <code class="govuk-body">govuk-body</code>, <code class="govuk-body">govuk-body-s</code>, <code class="govuk-body">govuk-link</code>, and <code class="govuk-body">govuk-list</code>.
+      With departmental branding, the page loads <strong>Inter</strong>; you still use the same class names so type size, weight and spacing stay aligned with GOV.UK.
+    </p>
+    <p class="govuk-body">
+      <strong>Do not add DfE-specific typography classes</strong> (<code class="govuk-body">dfe-f-…</code> or otherwise) for general headings or body copy — that risks drifting away from GOV.UK when fonts or scales change upstream.
+    </p>
+
+    <div class="dfe-docs-example-wrapper govuk-!-margin-top-4 govuk-!-margin-bottom-8">
+      <div class="dfe-docs-example govuk-!-padding-4">
+        <p class="govuk-body govuk-!-margin-bottom-2 govuk-!-font-size-14 govuk-!-margin-top-0">Examples below use Inter because this site applies <code class="govuk-body-s">use-dfe-brand</code> on <code class="govuk-body-s">body</code>. Classes are standard GOV.UK Frontend.</p>
+        <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">govuk-heading-xl</h1>
+        <h2 class="govuk-heading-l govuk-!-margin-bottom-3">govuk-heading-l</h2>
+        <h3 class="govuk-heading-m govuk-!-margin-bottom-2">govuk-heading-m</h3>
+        <h4 class="govuk-heading-s govuk-!-margin-bottom-2">govuk-heading-s</h4>
+        <p class="govuk-body govuk-!-margin-bottom-2">govuk-body — Department for Education services should remain clear and consistent with GOV.UK patterns.</p>
+        <p class="govuk-body-s govuk-!-margin-bottom-3">govuk-body-s — supporting or meta text.</p>
+        <p class="govuk-body govuk-!-margin-bottom-2">
+          <a class="govuk-link" href="#">govuk-link (default)</a> ·
+          <a class="govuk-link govuk-link--muted" href="#">govuk-link--muted</a> ·
+          <a class="govuk-link govuk-link--no-visited-state" href="#">govuk-link--no-visited-state</a>
+        </p>
+        <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+          <li>Bulleted list item using govuk-list and govuk-list--bullet</li>
+          <li>Second item</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="govuk-heading-l govuk-!-margin-top-8">Typeface</h2>
+    <p class="govuk-body">
+      DfE-branded pages use <strong>Inter</strong> when you add <code class="govuk-body">use-dfe-brand</code> on <code class="govuk-body">&lt;body&gt;</code> and load the font (see <a class="govuk-link" href="/styles/brand-and-colours">Brand and colours</a> and this site’s layout for the Inter stylesheet).
+    </p>
+
+    <h2 class="govuk-heading-l govuk-!-margin-top-8">Units</h2>
+    <p class="govuk-body">Screen font sizes must use <strong>rem</strong>, not px (print styles may differ per GOV.UK).</p>
+
+    <h2 class="govuk-heading-l govuk-!-margin-top-8">Numbers</h2>
+    <p class="govuk-body govuk-!-margin-bottom-0">
+      Stat cards, numeric tables and dashboards should use tabular figures so values align. The utility class <code class="govuk-body">dfe-f-u-tabular-numbers</code> sets <code class="govuk-body">font-variant-numeric: tabular-nums</code>.
+    </p>
+  </div>
+</div>

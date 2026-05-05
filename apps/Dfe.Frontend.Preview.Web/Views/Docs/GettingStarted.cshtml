@@ -1,0 +1,40 @@
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-one-quarter">
+    @await Html.PartialAsync("_GettingStartedSectionLinks")
+  </div>
+  <div class="govuk-grid-column-three-quarters">
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Getting started</h1>
+    <p class="govuk-body">
+      DfE Frontend is published to npm and NuGet. Install <a class="govuk-link" href="https://frontend.design-system.service.gov.uk/">GOV.UK Frontend</a> as well. GOV.UK provides the base layer; DfE adds departmental components and brand styling on top.
+    </p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-6 govuk-!-margin-bottom-2">Install with npm</h2>
+    <pre class="govuk-body govuk-!-margin-bottom-4" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>npm i @@dfedigital/dfe-frontend</code></pre>
+    <p class="govuk-body govuk-!-margin-bottom-6">Add <code class="govuk-body">govuk-frontend</code>, then wire compiled CSS and JavaScript in the correct order. See <a class="govuk-link" href="/getting-started/compiled-css-and-js">Compiled CSS and JavaScript</a> for file paths and example markup.</p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Install with NuGet</h2>
+    <pre class="govuk-body govuk-!-margin-bottom-6" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>dotnet add package DfEDigital.Frontend.AspNetCore</code></pre>
+
+    <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Where the built files live</h2>
+    <p class="govuk-body govuk-!-margin-bottom-2">Typical locations after install:</p>
+    <p class="govuk-body govuk-!-margin-bottom-1">From npm, under <code class="govuk-body">node_modules/@@dfedigital/dfe-frontend/dist/</code>:</p>
+    <pre class="govuk-body govuk-!-margin-bottom-4" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>node_modules/@@dfedigital/dfe-frontend/dist/dfe.min.css
+node_modules/@@dfedigital/dfe-frontend/dist/dfe-frontend.iife.min.js</code></pre>
+    <p class="govuk-body govuk-!-margin-bottom-1">From the NuGet Razor Class Library (URLs served by your app):</p>
+    <pre class="govuk-body govuk-!-margin-bottom-6" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>/_content/DfEDigital.Frontend.AspNetCore/dfe/dfe.min.css
+/_content/DfEDigital.Frontend.AspNetCore/dfe/dfe-frontend.iife.min.js</code></pre>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8 govuk-!-margin-bottom-2">Guides by stack</h2>
+    <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-8">
+      <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="/getting-started/prototype-kit">GOV.UK Prototype Kit</a>: plugin, optional routes, and local setup.</li>
+      <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="/getting-started/compiled-css-and-js">Compiled CSS and JavaScript</a>: stylesheet order, <code>initAll</code>, fonts, CDN use, and integrity hashes.</li>
+      <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="/getting-started/aspnet-core">ASP.NET Core web app</a>: MVC or Razor Pages, layout tags, and initialisation.</li>
+    </ul>
+
+    <div class="govuk-inset-text govuk-!-margin-bottom-0">
+      <p class="govuk-body govuk-!-margin-bottom-0">
+        Pin npm and NuGet versions in production so builds stay reproducible. Check <a class="govuk-link" href="https://www.nuget.org/packages/DfEDigital.Frontend.AspNetCore" rel="noopener noreferrer">nuget.org</a> for the latest package version.
+      </p>
+    </div>
+  </div>
+</div>

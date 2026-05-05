@@ -1,0 +1,38 @@
+@use "../../helpers/spacing" as *;
+
+// Outer strip: full width; border sits on __inner so it matches the same width as the flex row (e.g. govuk-width-container).
+.dfe-f-organisation-switcher {
+  box-sizing: border-box;
+  width: 100%;
+  padding-top: dfe-spacing(3);
+}
+
+.dfe-f-organisation-switcher__inner {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: dfe-spacing(2);
+  width: 100%;
+  max-width: 100%;
+  padding-bottom: dfe-spacing(3);
+  border-bottom: 1px solid #b1b4b6;
+}
+
+// Reset GOV.UK body paragraph spacing inside the switcher strip.
+.dfe-f-organisation-switcher .govuk-body {
+  margin-bottom: 0;
+}
+
+.dfe-f-organisation-switcher__current {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.dfe-f-organisation-switcher__change {
+  flex: 0 0 auto;
+  margin-left: auto;
+  text-align: right;
+}

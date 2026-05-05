@@ -1,0 +1,23 @@
+@{
+  var current = ViewData["ContributingPage"]?.ToString() ?? "";
+  var sectionLinks = new (string Key, string Href, string Label)[]
+  {
+    ("overview", "/contributing", "Overview"),
+    ("priorities", "/contributing/priorities", "Priorities"),
+    ("process", "/contributing/process", "Contribution process"),
+    ("standards", "/contributing/frontend-standards", "Frontend standards")
+  };
+  var links = sectionLinks.Select(item => new DocsSideNavLink
+  {
+    Href = item.Href,
+    Text = item.Label,
+    Current = current == item.Key,
+  }).ToList();
+}
+@await Html.PartialAsync("_DocsSideNav", new DocsSideNavModel
+{
+  AriaLabel = "Contributing sections",
+  Heading = "In this section",
+  PanelId = "dfe-docs-contributing-section-nav",
+  Links = links,
+})

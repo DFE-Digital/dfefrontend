@@ -1,0 +1,46 @@
+@* GOV.UK service navigation — https://design-system.service.gov.uk/components/service-navigation/ *@
+@{
+  var inverse = ViewData["DocsHomeProduct"] as bool? == true;
+  var current = ViewData["NavSection"]?.ToString() ?? "";
+  var navClass = "govuk-service-navigation" + (inverse ? " govuk-service-navigation--inverse" : "");
+  var menuId = "dfe-docs-service-navigation";
+  var items = new (string Key, string Href, string Label)[]
+  {
+    ("start", "/getting-started", "Getting started"),
+    ("styles", "/styles", "Styles"),
+    ("components", "/components", "Components"),
+    ("patterns", "/patterns", "Patterns"),
+    ("contributing", "/contributing", "Contributing"),
+    ("documentation", "/documentation", "Documentation")
+  };
+}
+<section aria-label="Service information" class="@navClass" data-module="govuk-service-navigation">
+  <div class="dfe-f-app-container dfe-f-app-container--wide govuk-width-container">
+    <div class="govuk-service-navigation__container">
+      <span class="govuk-service-navigation__service-name">
+        <a href="/" class="govuk-service-navigation__link">DfE Frontend</a>
+      </span>
+      <nav aria-label="Menu" class="govuk-service-navigation__wrapper">
+        <button type="button" class="govuk-service-navigation__toggle govuk-js-service-navigation-toggle" aria-controls="@menuId" hidden aria-hidden="true">Menu</button>
+        <ul class="govuk-service-navigation__list" id="@menuId">
+          @foreach (var item in items)
+          {
+            var active = current == item.Key;
+            <li class="govuk-service-navigation__item@(active ? " govuk-service-navigation__item--active" : "")">
+              @if (active)
+              {
+                <a class="govuk-service-navigation__link" href="@item.Href" aria-current="true">
+                  <strong class="govuk-service-navigation__active-fallback">@item.Label</strong>
+                </a>
+              }
+              else
+              {
+                <a class="govuk-service-navigation__link" href="@item.Href">@item.Label</a>
+              }
+            </li>
+          }
+        </ul>
+      </nav>
+    </div>
+  </div>
+</section>

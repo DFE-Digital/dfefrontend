@@ -1,0 +1,26 @@
+{% macro dfeStatCard(params) %}
+{% set linked = params.href %}
+{% set cls = "dfe-f-stat-card" %}
+{% if linked %}{% set cls = cls + " dfe-f-stat-card--linked" %}{% endif %}
+{% if params.compact %}{% set cls = cls + " dfe-f-stat-card--compact" %}{% endif %}
+{% if params.trend %}{% set cls = cls + " dfe-f-stat-card--trend" %}{% endif %}
+{% if params.tint %}{% set cls = cls + " dfe-f-stat-card--tint-" ~ (params.tint | lower) %}{% endif %}
+<div class="{{ cls }}" data-module="dfe-f-stat-card">
+  {% if linked %}
+  <a class="govuk-link dfe-f-stat-card__link" href="{{ params.href | e }}">
+    <span class="govuk-visually-hidden">{{ params.label | e }}: </span>
+    <p class="govuk-body-s dfe-f-stat-card__label">{{ params.label | e }}</p>
+    <p class="dfe-f-stat-card__value dfe-f-u-tabular-numbers govuk-body-l">{% if params.unavailable %}—{% else %}{{ params.value | e }}{% if params.suffix %} {{ params.suffix | e }}{% endif %}{% endif %}</p>
+    {% if params.trend and params.trend.text %}
+    <p class="govuk-body-s dfe-f-stat-card__trend" aria-live="polite">{{ params.trend.text | e }}{% if params.trend.direction %} ({{ params.trend.direction | e }}){% endif %}</p>
+    {% endif %}
+  </a>
+  {% else %}
+    <p class="govuk-body-s dfe-f-stat-card__label">{{ params.label | e }}</p>
+    <p class="dfe-f-stat-card__value dfe-f-u-tabular-numbers govuk-body-l">{% if params.unavailable %}—{% else %}{{ params.value | e }}{% if params.suffix %} {{ params.suffix | e }}{% endif %}{% endif %}</p>
+    {% if params.trend and params.trend.text %}
+    <p class="govuk-body-s dfe-f-stat-card__trend" aria-live="polite">{{ params.trend.text | e }}{% if params.trend.direction %} ({{ params.trend.direction | e }}){% endif %}</p>
+    {% endif %}
+  {% endif %}
+</div>
+{% endmacro %}

@@ -1,0 +1,20 @@
+{
+  "name": "create-dfe-prototype",
+  "version": "3.0.3",
+  "description": "Scaffold a GOV.UK Prototype Kit project with DfE Frontend and the DfE prototype plugin.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "create-dfe-prototype": "bin/create-dfe-prototype.mjs"
+  },
+  "scripts": {
+    "build": "node -e \"process.exit(0)\"",
+    "test": "node -e \"process.exit(0)\""
+  },
+  "dependencies": {
+    "sql.js": "^1.12.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

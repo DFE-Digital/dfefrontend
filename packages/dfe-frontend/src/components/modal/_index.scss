@@ -1,0 +1,131 @@
+@use "govuk-frontend/dist/govuk/helpers/colour" as *;
+
+/// Native `<dialog>` modal — centred in the viewport (transform centres reliably in the top layer).
+/// JS sets `tabindex="-1"` and focuses the dialog on open so footer buttons are not auto-focused.
+.dfe-f-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 0;
+  border: none;
+  width: min(40rem, calc(100vw - 2rem));
+  max-width: min(40rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  background: transparent;
+  color: govuk-colour("black");
+}
+
+.dfe-f-modal::backdrop {
+  background: rgba(11, 12, 12, 0.5);
+}
+
+.dfe-f-modal:focus {
+  outline: none;
+}
+
+.dfe-f-modal__panel {
+  background: govuk-colour("white");
+  border: 4px solid govuk-colour("black");
+  box-shadow: 0 4px 0 rgba(11, 12, 12, 0.15);
+}
+
+.dfe-f-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1rem 0.75rem;
+  border-bottom: 1px solid govuk-colour("black", $variant: "tint-80");
+}
+
+.dfe-f-modal__title {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+/// Icon-style close control (top right). Keep keyboard focus ring via GOV.UK focus styles on `:focus`.
+.dfe-f-modal__close {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: govuk-colour("black");
+  cursor: pointer;
+  font-size: 1.5rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dfe-f-modal__close:hover {
+  background: govuk-colour("black", $variant: "tint-95");
+}
+
+.dfe-f-modal__close:focus {
+  outline: 3px solid govuk-colour("yellow");
+  outline-offset: 0;
+}
+
+.dfe-f-modal__close-x {
+  pointer-events: none;
+  position: relative;
+  top: -0.05em;
+}
+
+.dfe-f-modal__body {
+  padding: 1rem;
+}
+
+.dfe-f-modal__body > :first-child {
+  margin-top: 0;
+}
+
+.dfe-f-modal__body > :last-child {
+  margin-bottom: 0;
+}
+
+.dfe-f-modal__footer {
+  padding: 1rem;
+  border-top: 1px solid govuk-colour("black", $variant: "tint-80");
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: flex-start;
+  align-items: center;
+
+  .govuk-button {
+    margin-bottom: 0;
+  }
+}
+
+/// Legacy alias — prefer `dfe-f-modal__footer`.
+.dfe-f-modal__actions {
+  margin-top: 0;
+  padding: 1rem;
+  border-top: 1px solid govuk-colour("black", $variant: "tint-80");
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: flex-start;
+  align-items: center;
+
+  .govuk-button {
+    margin-bottom: 0;
+  }
+}
+
+/// Older markup wrapper — prefer `dfe-f-modal__panel`.
+.dfe-f-modal__inner {
+  background: govuk-colour("white");
+  border: 4px solid govuk-colour("black");
+  box-shadow: 0 4px 0 rgba(11, 12, 12, 0.15);
+}

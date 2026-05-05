@@ -1,0 +1,14 @@
+{% macro dfeTimeline(params) %}
+<ol class="dfe-f-timeline govuk-!-margin-0">
+  {% for item in params.items %}
+  <li class="dfe-f-timeline__item">
+    <h3 class="govuk-heading-s dfe-f-timeline__title">{{ item.title | e }}</h3>
+    <p class="dfe-f-timeline__meta govuk-body-s">
+      {% if item.datetime %}<time datetime="{{ item.datetime | e }}">{{ item.date | e }}</time>{% elif item.date %}{{ item.date | e }}{% endif %}
+      {% if item.byline %} · {{ item.byline | e }}{% endif %}
+    </p>
+    {% if item.text %}<p class="govuk-body">{{ item.text | e }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ol>
+{% endmacro %}

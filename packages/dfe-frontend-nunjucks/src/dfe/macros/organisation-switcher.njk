@@ -1,0 +1,10 @@
+{% macro dfeOrganisationSwitcher(params) %}
+<div class="dfe-f-organisation-switcher">
+  <div class="dfe-f-organisation-switcher__inner govuk-width-container">
+    <span class="dfe-f-organisation-switcher__current govuk-body"><strong class="govuk-!-font-weight-regular">{{ params.currentOrganisation.name | e }}</strong></span>
+    {% if params.changeHref %}
+    <a class="dfe-f-organisation-switcher__change govuk-link" href="{{ params.changeHref | e }}">Change organisation</a>
+    {% endif %}
+  </div>
+</div>
+{% endmacro %}

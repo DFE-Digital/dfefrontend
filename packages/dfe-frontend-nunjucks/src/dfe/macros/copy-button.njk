@@ -1,0 +1,6 @@
+{% macro dfeCopyButton(params) %}
+<span class="dfe-f-copy-button" data-module="dfe-f-copy-button" data-copy-target="{{ params.target | e }}" {% if params.copiedText %}data-copied-label="{{ params.copiedText | e }}"{% endif %}>
+  <button type="button" class="govuk-button govuk-button--secondary">{{ params.text | default("Copy") | e }}</button>
+  <span class="govuk-visually-hidden" data-dfe-copy-live aria-live="polite"></span>
+</span>
+{% endmacro %}

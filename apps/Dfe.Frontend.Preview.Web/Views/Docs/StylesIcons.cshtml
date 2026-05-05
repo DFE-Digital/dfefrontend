@@ -1,0 +1,258 @@
+@{
+  var commonIcons = new (string Ligature, string Label, string Note)[]
+  {
+    ("search", "Search", "Search boxes and search buttons"),
+    ("chevron_right", "Chevron right", "Cards, navigation lists, \"view more\" links"),
+    ("keyboard_arrow_down", "Chevron down", "Expand/reveal controls, dropdowns, filters"),
+    ("arrow_back", "Arrow left", "Back link"),
+    ("arrow_forward", "Arrow right", "Continue, next, progression"),
+    ("open_in_new", "External link", "Links opening another site or service"),
+    ("download", "Download", "File downloads"),
+    ("upload", "Upload", "File uploads"),
+    ("calendar_today", "Calendar", "Dates, appointments, deadlines"),
+    ("schedule", "Clock", "Time, duration, processing time"),
+    ("mail", "Email", "Email contact or notifications"),
+    ("call", "Phone", "Phone contact"),
+    ("location_on", "Location pin", "Address, place, school location"),
+    ("person", "User/person", "User, applicant, profile"),
+    ("business", "Organisation/building", "Organisation, provider, school, trust"),
+    ("lock", "Lock", "Secure, private, sign in"),
+    ("warning", "Warning triangle", "Warning, risk, important notice"),
+    ("check", "Tick", "Completed, success, eligible"),
+    ("close", "Cross", "Error, remove, dismiss"),
+    ("info", "Information", "Help or contextual information"),
+    ("print", "Print", "Print page"),
+    ("filter_list", "Filter", "Refine search results"),
+    ("sort", "Sort", "Sort tables or results"),
+    ("menu", "Menu", "Mobile or collapsed navigation"),
+    ("home", "Home", "Homepage"),
+    ("description", "Document", "Page, record, file, guidance"),
+    ("bar_chart", "Chart", "Data, reporting, analytics"),
+    ("settings", "Settings/cog", "Configuration or admin settings"),
+    ("delete", "Bin/trash", "Delete or move to bin"),
+    ("edit", "Edit/pencil", "Change or edit"),
+    ("add", "Plus", "Add another item or create new"),
+    ("remove", "Minus", "Remove, collapse, subtract")
+  };
+}
+
+@section Styles {
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet" />
+  <style>
+    .dfe-docs-icons-reference-wrapper {
+      overflow-x: auto;
+      margin-bottom: 1.5rem;
+      max-width: 100%;
+    }
+    .dfe-docs-icons-reference-table .dfe-docs-icons-reference__glyph-cell {
+      text-align: center;
+      vertical-align: middle;
+      width: 4.5rem;
+    }
+    .dfe-docs-icons-reference-table .dfe-docs-icons-reference__glyph-cell .material-symbols-sharp {
+      font-size: 1.75rem;
+      vertical-align: middle;
+    }
+    .dfe-docs-icons-reference-table .dfe-docs-icons-reference__markup-cell {
+      vertical-align: top;
+      min-width: 12rem;
+      max-width: 28rem;
+    }
+    .dfe-docs-icons-reference__markup-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    .dfe-docs-icons-reference__pre {
+      margin: 0;
+      padding: 0.75rem;
+      width: 100%;
+      box-sizing: border-box;
+      background: #f3f2f1;
+      border: 1px solid #b1b4b6;
+      font-size: 0.8125rem;
+      line-height: 1.45;
+      font-family: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+      tab-size: 2;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .dfe-docs-icons-reference__pre code {
+      font-family: inherit;
+      font-size: inherit;
+      background: transparent;
+      padding: 0;
+      border: 0;
+    }
+    .dfe-docs-icons-demo .material-symbols-sharp {
+      vertical-align: middle;
+    }
+    .dfe-docs-icons-demo .govuk-button .material-symbols-sharp {
+      margin-right: 0.25rem;
+    }
+  </style>
+}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-one-quarter">
+    @await Html.PartialAsync("_StylesSectionLinks")
+  </div>
+  <div class="govuk-grid-column-three-quarters">
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Icons</h1>
+
+    <div class="govuk-warning-text govuk-!-margin-bottom-6">
+      <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+      <strong class="govuk-warning-text__text">
+        <span class="govuk-warning-text__assistive govuk-visually-hidden">Warning</span>
+        Default to no icons. Only introduce icons after due diligence and the governance below — “users like icons” is not a valid user need.
+      </strong>
+    </div>
+
+    <p class="govuk-body">
+      Where icons are approved for use, DfE products should implement <strong>Material Symbols</strong> in the <strong>Sharp</strong> style from Google Fonts — browse names and axes on <a class="govuk-link" href="https://fonts.google.com/icons?icon.style=Sharp">Material Symbols (Sharp)</a>.
+      GOV.UK Frontend’s own icons used inside GOV.UK components are unchanged; this page covers <strong>discretionary</strong> icon use in DfE services.
+    </p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">When not to use icons</h2>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>There is rarely a genuine <strong>user need</strong> for icons; preference or aesthetics alone are not enough.</li>
+      <li><strong>“Users like icons”</strong> is not a valid research finding or design rationale.</li>
+      <li>Do not put icons into <strong>first designs</strong> or <strong>prototypes shown to users</strong> until you have tested and iterated the <strong>content and layout without icons</strong>.</li>
+      <li>Icons must not appear in external-facing services unless you have followed governance and can justify accessibility, comprehension, and operational impact.</li>
+    </ul>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">When icons may be considered (narrow cases)</h2>
+    <p class="govuk-body">Icons may occasionally support <strong>internal case-working</strong> or operational tools where:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Users repeat the same actions frequently and recognition aids throughput — usually <strong>icon plus visible text</strong>, not icon alone.</li>
+      <li>The pattern is heavily constrained (for example a fixed toolbar) and has been validated with real tasks.</li>
+    </ul>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Governance before introducing icons</h2>
+    <div class="govuk-inset-text">
+      <p class="govuk-body govuk-!-margin-bottom-2">Icons must only be introduced after:</p>
+      <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+        <li><strong>Due diligence</strong> — evidence that words and structure alone are insufficient for the task.</li>
+        <li>A completed <strong>design decision record</strong> and formal <strong>approval</strong>.</li>
+        <li><strong>Design crit</strong> and <strong>design peer review</strong>.</li>
+        <li>Testing that did not assume icons from the start (see above).</li>
+      </ul>
+    </div>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Common icons (reference)</h2>
+    <p class="govuk-body">
+      Use the <strong>recommended ligature name</strong> as the element text with <code class="govuk-body">material-symbols-sharp</code>. Names must match the <a class="govuk-link" href="https://fonts.google.com/icons?icon.style=Sharp">Sharp catalogue</a>. The table lists each icon, when to use it, the ligature string, and example HTML you can copy.
+    </p>
+    <div class="dfe-docs-icons-demo dfe-docs-icons-reference-wrapper" role="region" aria-label="Common icon reference">
+      <table class="govuk-table dfe-docs-icons-reference-table">
+        <caption class="govuk-table__caption govuk-table__caption--m">Common Material Symbols (Sharp) ligatures</caption>
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header">Icon</th>
+            <th scope="col" class="govuk-table__header">Name</th>
+            <th scope="col" class="govuk-table__header">When to use</th>
+            <th scope="col" class="govuk-table__header">Ligature</th>
+            <th scope="col" class="govuk-table__header">Example markup</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          @foreach (var icon in commonIcons)
+          {
+            var snippetId = $"icon-snippet-{icon.Ligature}";
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell dfe-docs-icons-reference__glyph-cell">
+                <span class="material-symbols-sharp" aria-hidden="true">@icon.Ligature</span>
+              </td>
+              <td class="govuk-table__cell">@icon.Label</td>
+              <td class="govuk-table__cell">@icon.Note</td>
+              <td class="govuk-table__cell"><code class="govuk-body">@icon.Ligature</code></td>
+              <td class="govuk-table__cell dfe-docs-icons-reference__markup-cell">
+                <div class="dfe-docs-icons-reference__markup-inner">
+                  <button type="button" class="govuk-button govuk-button--secondary govuk-button--small govuk-!-margin-bottom-0" data-dfe-docs-copy="@snippetId">Copy HTML</button>
+                  <pre class="dfe-docs-icons-reference__pre"><code id="@snippetId">&lt;span class="material-symbols-sharp" aria-hidden="true"&gt;@icon.Ligature&lt;/span&gt;</code></pre>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Implementation (load the font)</h2>
+    <p class="govuk-body">Add the font once per layout (typically in <code class="govuk-body">&lt;head&gt;</code>). Use preconnect for performance:</p>
+    <pre class="govuk-body" style="white-space:pre-wrap;background:#f3f2f1;padding:1rem;overflow:auto;"><code>&lt;link rel="preconnect" href="https://fonts.googleapis.com" /&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@24,400,0,0&amp;display=swap" rel="stylesheet" /&gt;</code></pre>
+    <p class="govuk-body">
+      Pick icon names from the <a class="govuk-link" href="https://fonts.google.com/icons?icon.style=Sharp">Sharp catalogue</a>. Render them with Google’s <code class="govuk-body">material-symbols-sharp</code> class (included in that stylesheet) and the ligature as element text.
+    </p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Styles (CSS) and DfE helpers</h2>
+    <p class="govuk-body">
+      Google’s stylesheet defines <code class="govuk-body">.material-symbols-sharp</code>. You can tune the variable axes (<abbr title="optical size">opsz</abbr>, weight, fill, grade) via <code class="govuk-body">font-variation-settings</code> if needed — see Google’s documentation for Material Symbols.
+      DfE Frontend optionally exposes <code class="govuk-body">dfe-f-material-symbol</code> and <code class="govuk-body">dfe-f-material-symbol--small</code> in <code class="govuk-body">tools.scss</code> for consistent sizing when the font is loaded (same ligature usage).
+    </p>
+    <p class="govuk-body">
+      Colour should follow GOV.UK text and link colours — for example <code class="govuk-body">govuk-!-text-colour</code> on neutral icons, or inherit inside a <code class="govuk-body">govuk-link</code>.
+    </p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Accessibility</h2>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>If the icon repeats the adjacent visible label, mark it <code class="govuk-body">aria-hidden="true"</code>.</li>
+      <li><strong>Icon-only</strong> controls must have an accessible name — usually <code class="govuk-body">aria-label</code> on the <code class="govuk-body">button</code> or link.</li>
+      <li>Do not rely on icon shape alone to convey meaning that is not spelled out in text for screen-reader users.</li>
+    </ul>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Examples (live)</h2>
+    <p class="govuk-body">These examples load Material Symbols Sharp only on this page — copy the markup patterns into your application after you add the font links.</p>
+
+    <div class="dfe-docs-example-wrapper govuk-!-margin-bottom-6">
+      <div class="dfe-docs-example">
+        <div class="dfe-docs-example__toolbar">
+          <span class="govuk-body govuk-!-margin-bottom-0">Preview</span>
+        </div>
+        <div class="dfe-docs-example__canvas">
+          <div class="dfe-docs-example__preview dfe-docs-icons-demo">
+            <p class="govuk-body">
+              <span class="material-symbols-sharp govuk-!-margin-right-2" aria-hidden="true">folder</span>
+              Case folder
+            </p>
+            <p class="govuk-body govuk-!-margin-bottom-2">
+              <button type="button" class="govuk-button">
+                <span class="material-symbols-sharp" aria-hidden="true">save</span>
+                Save progress
+              </button>
+              <button type="button" class="govuk-button govuk-button--secondary govuk-!-margin-left-2" aria-label="Close panel">
+                <span class="material-symbols-sharp" aria-hidden="true">close</span>
+              </button>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <pre class="govuk-body govuk-!-margin-bottom-8" style="white-space:pre-wrap;background:#f3f2f1;padding:1rem;overflow:auto;"><code>&lt;p class="govuk-body"&gt;
+  &lt;span class="material-symbols-sharp govuk-!-margin-right-2" aria-hidden="true"&gt;folder&lt;/span&gt;
+  Case folder
+&lt;/p&gt;
+
+&lt;button type="button" class="govuk-button"&gt;
+  &lt;span class="material-symbols-sharp" aria-hidden="true"&gt;save&lt;/span&gt;
+  Save progress
+&lt;/button&gt;
+
+&lt;button type="button" class="govuk-button govuk-button--secondary" aria-label="Close panel"&gt;
+  &lt;span class="material-symbols-sharp" aria-hidden="true"&gt;close&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">GOV.UK Frontend</h2>
+    <p class="govuk-body">Built-in GOV.UK components (accordions, details, etc.) continue to use GOV.UK’s assets. See <a class="govuk-link" href="https://design-system.service.gov.uk/styles/images/">GOV.UK Design System — Images</a> and <a class="govuk-link" href="https://frontend.design-system.service.gov.uk/importing-css-assets-and-javascript/#font-and-image-assets">GOV.UK Frontend — font and image assets</a>.</p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Self-hosted applications</h2>
+    <p class="govuk-body govuk-!-margin-bottom-0">See <a class="govuk-link" href="/getting-started/compiled-css-and-js">Compiled CSS and JavaScript</a> for DfE and GOV.UK static asset paths when you are not using a public CDN.</p>
+  </div>
+</div>

@@ -1,0 +1,59 @@
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-one-quarter">
+    @await Html.PartialAsync("_GettingStartedSectionLinks")
+    @{
+      var onPageLinks = new[]
+      {
+        new DocsSideNavLink { Href = "#before-you-start", Text = "Before you start" },
+        new DocsSideNavLink { Href = "#install-packages", Text = "Install packages" },
+        new DocsSideNavLink { Href = "#enable-the-plugin", Text = "Enable the plugin" },
+        new DocsSideNavLink { Href = "#register-routes", Text = "Register routes" },
+      };
+    }
+    @await Html.PartialAsync("_DocsSideNav", new DocsSideNavModel
+    {
+      AriaLabel = "On this page",
+      Heading = "On this page",
+      PanelId = "dfe-docs-gs-prototype-onpage",
+      Links = onPageLinks,
+    })
+  </div>
+  <div class="govuk-grid-column-three-quarters">
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">GOV.UK Prototype Kit</h1>
+    <p class="govuk-body">
+      Use the <a class="govuk-link" href="https://prototype-kit.service.gov.uk/docs/">GOV.UK Prototype Kit</a> for clickable prototypes. Install the DfE plugin with DfE Frontend and Nunjucks macros, enable the plugin in the kit, then optionally add Express routes for prototype administration.
+    </p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8" id="before-you-start">Before you start</h2>
+    <p class="govuk-body">
+      Use Node.js 20 or later. Create or open a kit project using the official kit documentation, run it once to check pages load, then work in a terminal at the prototype root (the folder that contains <code>package.json</code> and usually <code>app/</code>).
+    </p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8" id="install-packages">Install packages</h2>
+    <p class="govuk-body">
+      From the prototype root, install the plugin, DfE packages, and GOV.UK Frontend together:
+    </p>
+    <pre class="govuk-body govuk-!-margin-bottom-4" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>npm install @@dfedigital/dfe-prototype-kit-plugin @@dfedigital/dfe-frontend @@dfedigital/dfe-frontend-nunjucks govuk-frontend</code></pre>
+    <p class="govuk-body">
+      For local package paths during development, use <code>npm install ../path/to/package</code> instead. Keep <code>govuk-frontend</code> aligned with <code>^6.1.0</code> as required by the DfE packages.
+    </p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8" id="enable-the-plugin">Enable the plugin</h2>
+    <p class="govuk-body">
+      Start the kit (for example <code>npm run dev</code>, following your kit version). Open Manage your prototype in the browser, find <code>@@dfedigital/dfe-prototype-kit-plugin</code>, and enable it. Alternatively use the kit CLI flow for your kit major version.
+    </p>
+    <p class="govuk-body">
+      That registers Sass entry points, scripts, Nunjucks paths and macros, and starter templates from the plugin <code>govuk-prototype-kit.config.json</code>.
+    </p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8" id="register-routes">Register routes</h2>
+    <p class="govuk-body">
+      The plugin can add Express routes for prototype administration. Open your kit router file (often <code>app/routes.js</code>; the exact path depends on your kit version). Require the registration function at the top:
+    </p>
+    <pre class="govuk-body govuk-!-margin-bottom-4" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>const registerDfePrototypeRoutes = require('@@dfedigital/dfe-prototype-kit-plugin/routes')</code></pre>
+    <p class="govuk-body">
+      After you have a <code>router</code> instance, call:
+    </p>
+    <pre class="govuk-body govuk-!-margin-bottom-4" tabindex="0" style="overflow:auto;background:#f3f2f1;padding:1rem;"><code>registerDfePrototypeRoutes(router)</code></pre>
+  </div>
+</div>

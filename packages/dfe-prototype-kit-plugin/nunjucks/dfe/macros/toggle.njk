@@ -1,0 +1,39 @@
+{% macro dfeToggle(params) %}
+{% set level = params.headingLevel | default(2) %}
+{% set open = params.open | default(false) %}
+{% set toggleId = params.id %}
+<div class="dfe-f-toggle" data-module="dfe-f-toggle">
+  <div class="dfe-f-toggle__title-wrapper">
+    <h{{ level }} class="dfe-f-toggle__heading">
+      <button type="button" id="{{ toggleId }}-button" class="dfe-f-toggle__button" aria-expanded="{{ 'true' if open else 'false' }}" aria-controls="{{ toggleId }}-content">
+        <span class="dfe-f-toggle__icon" aria-hidden="true"></span>
+        <span class="dfe-f-toggle__title">{{ params.title | e }}</span>
+      </button>
+    </h{{ level }}>
+  </div>
+  <div id="{{ toggleId }}-content" class="dfe-f-toggle__content" {% if not open %}hidden{% endif %}>
+    <div class="dfe-f-toggle__body govuk-body">
+      {% if params.html %}
+      {{ params.html | safe }}
+      {% else %}
+      <p>{{ params.text | e }}</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endmacro %}
+
+{% macro dfeToggleGroup(params) %}
+<div class="dfe-f-toggle-group" data-module="dfe-f-toggle-group">
+  <div class="dfe-f-toggle-group__controls govuk-body-s">
+    <button type="button" class="dfe-f-toggle-group__action" data-dfe-toggle-expand-all>Expand all</button>
+    <span class="dfe-f-toggle-group__separator" aria-hidden="true"> · </span>
+    <button type="button" class="dfe-f-toggle-group__action" data-dfe-toggle-collapse-all>Collapse all</button>
+  </div>
+  <div class="dfe-f-toggle-group__items">
+    {% for item in params.toggles %}
+    {{ dfeToggle(item) }}
+    {% endfor %}
+  </div>
+</div>
+{% endmacro %}

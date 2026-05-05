@@ -1,0 +1,129 @@
+@use "govuk-frontend/dist/govuk/helpers/colour" as *;
+@use "../../helpers/spacing" as *;
+
+/// Masthead — full-width contextual header (product hero or page surface strip).
+/// Product variant uses GOV.UK blue; page variant uses functional surface-background.
+
+.dfe-f-masthead {
+  box-sizing: border-box;
+}
+
+.dfe-f-masthead__inner {
+  padding-top: dfe-spacing(4);
+  padding-bottom: dfe-spacing(4);
+}
+
+// Breadcrumbs: keep GOV.UK default margin-top at 0 inside the masthead so it does not collapse
+// with the parent and show as a white band above the strip. Restore vertical rhythm with
+// padding on the inner instead (same values as each masthead variant without breadcrumbs).
+.dfe-f-masthead:has(.govuk-breadcrumbs) {
+  margin-top: 0;
+}
+
+.dfe-f-masthead .govuk-breadcrumbs {
+  margin-top: 0;
+}
+
+.dfe-f-masthead--page .dfe-f-masthead__inner:has(.govuk-breadcrumbs) {
+  padding-top: dfe-spacing(4);
+}
+
+.dfe-f-masthead--product .dfe-f-masthead__inner:has(.govuk-breadcrumbs) {
+  padding-top: dfe-spacing(6);
+}
+
+.dfe-f-masthead--product {
+  background-color: govuk-colour("blue");
+  color: govuk-colour("white");
+
+  .dfe-f-masthead__inner {
+    padding-top: dfe-spacing(6);
+    padding-bottom: dfe-spacing(6);
+  }
+
+  .govuk-heading-xl,
+  .govuk-heading-l,
+  .govuk-heading-m,
+  p.govuk-body {
+    color: inherit;
+  }
+
+  p {
+    margin-bottom: 0;
+  }
+
+  .govuk-button {
+    margin-bottom: 0;
+  }
+
+  .govuk-body + .govuk-button {
+    margin-top: dfe-spacing(4);
+  }
+
+  .govuk-link:not(.govuk-button) {
+    color: govuk-colour("white");
+
+    &:hover {
+      color: govuk-colour("white");
+      text-decoration-thickness: max(3px, 0.1875rem, 0.12em);
+    }
+
+    &:focus {
+      outline: 3px solid transparent;
+      color: var(--govuk-focus-text-colour, #0b0c0c);
+      background-color: var(--govuk-focus-colour, #fd0);
+      box-shadow:
+        0 -2px var(--govuk-focus-colour, #fd0),
+        0 4px var(--govuk-focus-text-colour, #0b0c0c);
+      text-decoration: none;
+    }
+  }
+
+  .govuk-breadcrumbs {
+    margin-bottom: dfe-spacing(4);
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .govuk-breadcrumbs__list-item::before {
+    border-color: govuk-colour("white");
+  }
+
+  .govuk-breadcrumbs__link {
+    color: govuk-colour("white");
+
+    &:hover {
+      color: govuk-colour("white");
+    }
+
+    &:focus {
+      outline: 3px solid transparent;
+      color: var(--govuk-focus-text-colour, #0b0c0c);
+      background-color: var(--govuk-focus-colour, #fd0);
+      box-shadow:
+        0 -2px var(--govuk-focus-colour, #fd0),
+        0 4px var(--govuk-focus-text-colour, #0b0c0c);
+      text-decoration: none;
+    }
+  }
+
+  .govuk-breadcrumbs__list-item:last-child {
+    color: govuk-colour("white");
+  }
+}
+
+.dfe-f-masthead--page {
+  background-color: govuk-functional-colour("surface-background");
+  border-bottom: 1px solid govuk-functional-colour("surface-border");
+
+  .dfe-f-masthead__inner {
+    padding-top: dfe-spacing(4);
+    padding-bottom: dfe-spacing(4);
+  }
+
+  .govuk-breadcrumbs {
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}

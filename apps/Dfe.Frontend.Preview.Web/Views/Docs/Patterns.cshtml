@@ -1,0 +1,150 @@
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-one-quarter">
+    @await Html.PartialAsync("_PatternsSectionLinks")
+
+    @{
+      var contentsLinks = new[]
+      {
+        new DocsSideNavLink { Href = "#overview", Text = "Overview" },
+        new DocsSideNavLink { Href = "#what-patterns-are-for", Text = "What patterns are for" },
+        new DocsSideNavLink { Href = "#components-and-patterns", Text = "Components and patterns" },
+        new DocsSideNavLink { Href = "#use-govuk-patterns-first", Text = "Use GOV.UK patterns first" },
+        new DocsSideNavLink { Href = "#dfe-patterns", Text = "DfE patterns" },
+        new DocsSideNavLink { Href = "#roadmap", Text = "Roadmap" },
+        new DocsSideNavLink { Href = "#suggest-a-pattern", Text = "Suggest a pattern" },
+      };
+    }
+    @await Html.PartialAsync("_DocsSideNav", new DocsSideNavModel
+    {
+      AriaLabel = "On this page",
+      Heading = "Contents",
+      PanelId = "dfe-docs-patterns-page-contents",
+      Links = contentsLinks,
+    })
+  </div>
+  <div class="govuk-grid-column-three-quarters">
+    <div id="overview">
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Patterns</h1>
+      <p class="govuk-body">
+        Use patterns to help users complete common tasks in a consistent way.
+      </p>
+      <p class="govuk-body">
+        Patterns bring together content, layout, styles and components. They usually describe a full page, a group of pages or part of a journey.
+      </p>
+      <p class="govuk-body govuk-!-margin-bottom-2">For example, a pattern might show how to:</p>
+      <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+        <li>ask users for information</li>
+        <li>help users check answers before they submit something</li>
+        <li>show progress through a journey</li>
+        <li>recover from errors</li>
+        <li>present data clearly</li>
+        <li>help users find the right route through a service</li>
+      </ul>
+    </div>
+
+    <div id="what-patterns-are-for" class="govuk-!-margin-top-8">
+      <h2 class="govuk-heading-l govuk-!-margin-bottom-4">What patterns are for</h2>
+      <p class="govuk-body">
+        Patterns help teams solve common user problems without starting from scratch.
+      </p>
+      <p class="govuk-body govuk-!-margin-bottom-2">They help make DfE services:</p>
+      <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-4">
+        <li>consistent</li>
+        <li>accessible</li>
+        <li>easier to build</li>
+        <li>easier for users to understand</li>
+        <li>based on evidence from real services</li>
+      </ul>
+      <p class="govuk-body govuk-!-margin-bottom-0">
+        Use patterns when you need guidance on how a whole interaction should work, not just how an individual component looks.
+      </p>
+    </div>
+
+    <div id="components-and-patterns" class="govuk-!-margin-top-8">
+      <h2 class="govuk-heading-l govuk-!-margin-bottom-4">Components and patterns</h2>
+      <p class="govuk-body">
+        Components are individual parts of an interface, such as buttons, cards, tables or navigation.
+      </p>
+      <p class="govuk-body govuk-!-margin-bottom-4">
+        Patterns explain how to use components, content and behaviour together to help users complete a task.
+      </p>
+      <p class="govuk-body govuk-!-margin-bottom-2">Use:</p>
+      <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+        <li><a class="govuk-link" href="/components">Components</a> for individual interface elements</li>
+        <li>Patterns for full-page layouts, common flows and repeated service journeys</li>
+        <li><a class="govuk-link" href="/styles">Styles</a> for colour, typography, spacing and layout rules</li>
+      </ul>
+    </div>
+
+    <div id="use-govuk-patterns-first" class="govuk-!-margin-top-8">
+      <h2 class="govuk-heading-l govuk-!-margin-bottom-4">Use GOV.UK patterns first</h2>
+      <p class="govuk-body">
+        Use <a class="govuk-link" href="https://design-system.service.gov.uk/patterns/">GOV.UK Design System</a> patterns where they meet the user need.
+      </p>
+      <p class="govuk-body govuk-!-margin-bottom-2">DfE patterns should only be used where:</p>
+      <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-4">
+        <li>DfE services have a specific need not covered by GOV.UK</li>
+        <li>there is evidence the pattern works for DfE users</li>
+        <li>the pattern can be reused across more than one service</li>
+        <li>the pattern has been reviewed and agreed for wider use</li>
+      </ul>
+      <p class="govuk-body govuk-!-margin-bottom-0">
+        Do not create a new DfE pattern if existing GOV.UK guidance already solves the problem.
+      </p>
+    </div>
+
+    <div id="dfe-patterns" class="govuk-!-margin-top-8">
+      <h2 class="govuk-heading-l govuk-!-margin-bottom-4">DfE patterns</h2>
+      <p class="govuk-body">
+        DfE Frontend patterns will support common needs in education services.
+      </p>
+      <p class="govuk-body govuk-!-margin-bottom-2">They will include examples that work for:</p>
+      <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-4">
+        <li>GOV.UK Prototype Kit</li>
+        <li>Node.js services</li>
+        <li>ASP.NET Core services</li>
+      </ul>
+      <p class="govuk-body govuk-!-margin-bottom-2">Each pattern page will explain:</p>
+      <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+        <li>when to use it</li>
+        <li>when not to use it</li>
+        <li>how it works</li>
+        <li>what content to include</li>
+        <li>accessibility considerations</li>
+        <li>examples and code where useful</li>
+      </ul>
+    </div>
+
+    <div id="roadmap" class="govuk-!-margin-top-8">
+      <h2 class="govuk-heading-l govuk-!-margin-bottom-4">Roadmap</h2>
+      <p class="govuk-body">
+        Pattern pages will be added as they are written, reviewed and agreed.
+      </p>
+      <p class="govuk-body">
+        Until a DfE pattern is published, use GOV.UK Design System guidance where it fits your service. Combine it with DfE styles and components where needed.
+      </p>
+      <p class="govuk-body govuk-!-margin-bottom-0">
+        Guidance for charts, tables and presenting numbers is in <a class="govuk-link" href="/charting-and-data">Charting and data</a>.
+      </p>
+    </div>
+
+    <div id="suggest-a-pattern" class="govuk-!-margin-top-8">
+      <h2 class="govuk-heading-l govuk-!-margin-bottom-4">Suggest a pattern</h2>
+      <p class="govuk-body">
+        You can propose a new pattern if you have evidence that it solves a common problem across DfE services.
+      </p>
+      <p class="govuk-body govuk-!-margin-bottom-2">A good pattern proposal should include:</p>
+      <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-4">
+        <li>the user problem</li>
+        <li>where the pattern has been used</li>
+        <li>evidence from research or service data</li>
+        <li>examples of the current design</li>
+        <li>accessibility considerations</li>
+        <li>why existing GOV.UK guidance is not enough</li>
+      </ul>
+      <p class="govuk-body govuk-!-margin-bottom-0">
+        Use the <a class="govuk-link" href="/contributing">contribution guidance</a> to propose or discuss new patterns.
+      </p>
+    </div>
+  </div>
+</div>

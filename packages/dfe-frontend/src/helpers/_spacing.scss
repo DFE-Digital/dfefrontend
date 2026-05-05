@@ -1,0 +1,15 @@
+@use 'sass:map';
+
+/// Rem spacing aligned with GOV.UK spacing scale (selective key subset).
+$_dfe-spacing-scale: (
+  1: 0.3125rem,
+  2: 0.625rem,
+  3: 0.9375rem,
+  4: 1.25rem,
+  5: 1.5625rem,
+  6: 1.875rem
+);
+
+@function dfe-spacing($key) {
+  @return map.get($_dfe-spacing-scale, $key);
+}

@@ -1,0 +1,20 @@
+@model IReadOnlyList<ComponentSummary>
+@{
+  var currentSlug = ViewData["AllComponentsCurrentSlug"] as string;
+  var links = Model
+    .OrderBy(x => x.Title, StringComparer.OrdinalIgnoreCase)
+    .Select(c => new DocsSideNavLink
+    {
+      Href = "/components/" + c.Slug,
+      Text = c.Title,
+      Current = currentSlug is not null && string.Equals(currentSlug, c.Slug, StringComparison.OrdinalIgnoreCase),
+    })
+    .ToList();
+}
+@await Html.PartialAsync("_DocsSideNav", new DocsSideNavModel
+{
+  AriaLabel = "All components",
+  Heading = "All components",
+  PanelId = "dfe-docs-all-components-nav",
+  Links = links,
+})
