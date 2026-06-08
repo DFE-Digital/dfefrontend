@@ -17,7 +17,7 @@
     "axe-core": "^4.10.2",
     "jsdom": "^25.0.1",
     "nunjucks": "^3.2.4",
-    "vitest": "^2.1.9"
+    "vitest": "^4.1.8"
   },
   "engines": {
     "node": ">=20"
